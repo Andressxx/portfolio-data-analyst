@@ -2,6 +2,8 @@
 
 > Convierto datos dispersos en decisiones que una empresa puede defender.
 
+**Portfolio web:** https://andressxx.github.io/portfolio-data-analyst/
+
 Cuatro proyectos con datos públicos de Kaggle. Cada uno sigue el mismo método:
 
 1. **Una pregunta de negocio**, contada con el método STAR: Situación, Tarea, Acción y Resultado.
@@ -19,6 +21,7 @@ Cuatro proyectos con datos públicos de Kaggle. Cada uno sigue el mismo método:
 ## Estructura
 
 ```
+├── docs/                    # portfolio web (GitHub Pages)
 ├── comun.py                 # estilo de gráficos y utilidades SQL compartidas
 ├── data/                    # datasets de Kaggle (no incluidos, ver data/README.md)
 ├── 01_fraude_tarjetas/

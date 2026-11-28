@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andressa Fontes · Data Analyst</title>
+<meta name="description" content="Andressa Fontes, Data Analyst y Business Intelligence en Madrid. Convierto datos dispersos en decisiones que una empresa puede defender.">
+<meta name="author" content="Andressa Fontes">
+<meta property="og:title" content="Andressa Fontes · Data Analyst">
+<meta property="og:description" content="Portfolio en formato dashboard: fraude, churn, segmentación de clientes, calidad del dato y automatización de reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: moderna y precisa; el portfolio se lee como un panel de BI bien hecho.
+   IDEA: un dashboard de analítica: barra lateral, KPIs, widgets y filtros, con ella como el dataset.
+   PICTURE: widget cobalto donde 240 puntos pasan del ruido a cinco segmentos; panel lateral de segmentos clicable.
+   COLOUR and TYPE: fondo neutro, tarjetas blancas, cobalto #2d44ff dominante, coral #ff5b47 de acento; Geist.
+   LAYOUT: barra lateral fija + rejilla de 12 columnas de widgets; en móvil barra superior y widgets apilados. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f2f2ef,#0b0c10);--card:light-dark(#fff,#14161c);--ink:light-dark(#0b0c0f,#f2f2f4);
+ --grey:light-dark(#62646c,#9b9da6);--line:light-dark(#e4e4df,#252831);--soft:light-dark(#f4f4f1,#1b1e26);
+ --side:light-dark(#0f1117,#0f1117);--blue:light-dark(#2d44ff,#4a5fff);--coral:#ff5b47;--onblue:#fff;--r:18px;
+ --sh:light-dark(0 1px 2px rgba(0,0,0,.04),0 0 0 #0000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}p{margin:0 0 10px}.muted{color:var(--grey)}.small{font-size:13px}
+h1,h2,h3{margin:0;letter-spacing:-.025em;text-wrap:balance}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+aside{position:sticky;top:0;height:100vh;background:var(--side);color:#e9eaf0;padding:22px 14px;display:flex;flex-direction:column;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;text-decoration:none;padding:0 8px;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;position:relative}
+.logo i::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--coral);right:-2px;top:-2px;border:2px solid var(--side)}
+.navs{display:flex;flex-direction:column;gap:2px}
+.navs small{color:#80838f;font-size:12px;padding:10px 10px 6px}
+.navs a{display:flex;align-items:center;gap:11px;padding:10px;border-radius:10px;text-decoration:none;color:#b9bbc6;font-size:15px}
+.navs a svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+.navs a:hover,.navs a.on{background:rgba(255,255,255,.08);color:#fff}
+.navs a.on svg{stroke:var(--coral)}
+.me{margin-top:auto;padding:14px;border-radius:14px;background:rgba(255,255,255,.06);display:flex;gap:11px;align-items:center}
+.me b{display:block;font-size:14px}.me span{font-size:12.5px;color:#9a9da9}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--coral));display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+/* main */
+main{padding:0 clamp(14px,2.2vw,28px) 28px}
+.top{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.crumb{font-size:14px;color:var(--grey)}.crumb b{color:var(--ink);font-weight:600}
+.top .r{margin-inline-start:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.upd{font-size:13px;color:var(--grey);display:flex;align-items:center;gap:7px;padding:0 6px}
+.upd i{width:8px;height:8px;border-radius:50%;background:#22c07a;box-shadow:0 0 0 4px color-mix(in srgb,#22c07a 20%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:550 14.5px Geist,sans-serif;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn:hover{border-color:var(--grey)}.btn.solid:hover{filter:brightness(1.08)}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,.seg:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:14px}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}.s3{grid-column:span 3}
+.wh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.wh h2{font-size:18px;font-weight:620;letter-spacing:-.015em}
+.wh .meta{font-size:13px;color:var(--grey)}
+.sec{margin-top:26px;display:flex;align-items:baseline;gap:14px;grid-column:span 12}
+.sec h2{font-size:clamp(26px,3vw,36px);font-weight:650;letter-spacing:-.035em;line-height:1.1}
+.sec p{margin:0;color:var(--grey);max-width:60ch}
+/* intro widget */
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 32px;align-items:center;padding:26px}
+.intro h1{font-size:clamp(40px,6.4vw,84px);line-height:.95;letter-spacing:-.055em;font-weight:700}
+.intro h1 span{color:var(--blue)}
+.quote{margin:14px 0 0;font-size:clamp(16px,1.4vw,18px);font-weight:600;color:var(--coral);display:flex;align-items:center;gap:10px}.quote::before{content:"";width:24px;height:2px;background:var(--coral);flex:none}
+.intro .lead{font-size:clamp(19px,1.8vw,23px);line-height:1.35;letter-spacing:-.015em;margin:14px 0 0;max-width:32ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:var(--card)}
+.facts{display:grid;gap:12px;align-self:stretch;align-content:center}
+.facts dl{margin:0;display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts dl>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.facts dl>div:first-child{border-top:0}.facts dt{color:var(--grey);font-size:13.5px}.facts dd{margin:0;font-weight:550}
+.facts .btn{justify-self:start}
+/* KPIs */
+.kpi{gap:10px}
+.kpi .lab{font-size:13.5px;color:var(--grey);display:flex;justify-content:space-between;gap:8px}
+.kpi b{font-size:clamp(34px,3.4vw,46px);line-height:1;letter-spacing:-.045em;font-weight:680;white-space:nowrap}
+.delta{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.up{background:color-mix(in srgb,#22c07a 16%,transparent);color:light-dark(#0f7a49,#4fd897)}
+.dn{background:color-mix(in srgb,var(--coral) 16%,transparent);color:light-dark(#c4321f,#ff8a7a)}
+.kpi .sub{font-size:13.5px;color:var(--grey)}
+.meter{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex;gap:3px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--blue)}.meter i.hot{background:var(--coral)}
+.meter.blocks{background:none}.meter.blocks i{flex:1}
+/* main chart */
+.chartW{padding:0;overflow:hidden;background:radial-gradient(110% 90% at 90% 0%,color-mix(in srgb,var(--blue) 62%,#fff) 0%,var(--blue) 45%,color-mix(in srgb,var(--blue) 68%,#000) 100%);border-color:transparent;color:#fff}
+.chartW .wh{padding:18px 18px 0}.chartW .wh .meta{color:rgba(255,255,255,.75)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#hero{flex:1;min-height:380px}
+.chartBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 18px 18px}
+.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:12px;color:#fff;font:550 14px Geist,sans-serif;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.glass:hover{background:rgba(255,255,255,.24)}
+.chartBar .note{margin-inline-start:auto;font-size:13px;opacity:.75}
+.segs{display:flex;flex-direction:column;gap:6px}
+.seg{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.seg:hover{background:var(--soft)}.seg[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.seg i{width:12px;height:12px;border-radius:4px;background:var(--blue)}.seg.hot i{background:var(--coral)}
+.seg b{font-weight:620;font-size:15px}.seg .bt{grid-column:2/4;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.seg .bt u{display:block;height:100%;background:var(--blue);border-radius:99px}.seg.hot .bt u{background:var(--coral)}
+.insight{border-radius:12px;background:color-mix(in srgb,var(--coral) 10%,transparent);padding:12px 14px;font-size:14px}
+.insight b{display:block;margin-bottom:2px}
+/* method */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.steps li{padding:16px;display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--line)}
+.steps li:first-child{border-left:0}
+.steps .k{font-size:19px;font-weight:640;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.steps .k em{font-style:normal;font-size:12px;font-weight:600;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--grey)}
+.steps .fun{height:6px;border-radius:99px;background:var(--blue)}
+.steps li:nth-child(4) .fun{background:var(--coral)}
+.steps .g{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);color:var(--grey);font-size:14px}
+.steps .g b{display:block;color:var(--ink);font-weight:600}
+.story{background:var(--side);color:#eceef3;border-color:transparent}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 40px;padding:24px}.story>div:first-child{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.story h3{font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.03em}
+.story p{color:#b9bcc8;font-size:15px}
+.story .flag{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--coral);color:#fff;font-weight:600}
+/* projects */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px Geist,sans-serif;cursor:pointer}
+.chip span{color:var(--grey);margin-inline-start:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip[aria-pressed=true] span{color:inherit;opacity:.6}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;grid-column:span 12}
+.card .top2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .top2 span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--grey)}
+.card h3{font-size:18.5px;font-weight:620;letter-spacing:-.015em;line-height:1.25}
+.card dl{margin:0;display:grid;gap:9px}.card dt{font-size:12.5px;color:var(--grey)}.card dd{margin:0;font-size:15px}
+.res{font-weight:600}
+.viz{background:var(--soft);border-radius:12px;padding:14px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--grey)}
+.bt{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bt i{display:block;height:100%;border-radius:99px;background:var(--blue)}.bt i.hot{background:var(--coral)}
+.bar b{font-size:15px;white-space:nowrap;text-align:right;min-width:4.5em;color:var(--ink);font-weight:620}
+.card .tags{margin-top:auto}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--grey)}
+.flow span{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:5px 10px;border-radius:9px}
+.flow span.hot{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:600}
+.dots{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--blue)}
+.sq{display:flex;gap:5px}.sq i{flex:1;height:22px;border-radius:7px;background:var(--blue);opacity:.3}.sq i.hot{background:var(--coral);opacity:1}
+/* proyectos kaggle */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 26px;padding:22px}
+.ph{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+.ph h3{font-size:clamp(21px,2vw,26px);font-weight:650;letter-spacing:-.03em;margin-top:8px}
+.ph .top2{display:flex;gap:6px;flex-wrap:wrap}.ph .top2 span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--grey)}
+.lk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.btn.gh{min-height:40px;padding:0 14px;font-size:14px}
+.ds{font-size:14px;color:var(--blue);text-decoration:none;font-weight:550;padding:10px 0}.ds:hover{text-decoration:underline}
+.sr{margin:0;display:flex;flex-direction:column;gap:14px}
+.sr>div:not(.tags){display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.sr em{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--blue)}
+.sr em.hot{background:var(--coral);color:#fff}.sr em.nx{background:none;border:1.5px dashed var(--line);color:var(--grey)}.sr dd.nxt{color:var(--grey)}
+.sr dt{font-size:12.5px;color:var(--grey)}.sr dd{margin:0;font-size:15px}
+.rc{display:grid;gap:12px;align-content:start}
+.vt{font-size:13px;font-weight:600}
+.dg{display:grid;gap:2px}.dg i{aspect-ratio:1;border-radius:50%;background:var(--blue);opacity:.28}.dg i.hot{background:var(--coral);opacity:1;transform:scale(1.9)}
+.kv{display:flex;flex-wrap:wrap;gap:6px 22px}.kv span{font-size:13px;color:var(--grey)}.kv b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.03em;font-weight:680}.kv b.c{color:var(--coral)}
+.bt.mk{position:relative;overflow:visible}.bt.mk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px}
+.stk{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px}.stk i{background:var(--coral)}.stk i.b{background:var(--blue)}
+.tline{position:relative;padding-bottom:24px;margin:4px 14px 0}.trk{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px}.trk i{background:var(--blue);opacity:.35}.trk i.b{opacity:1}
+.tline span{position:absolute;top:18px;transform:translateX(-50%);font-size:12.5px;font-weight:600}
+.star{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:10px 24px;align-items:center}
+.tb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;position:relative}
+.tb b{display:block;font-size:13px;font-weight:650;margin-bottom:2px;overflow-wrap:anywhere}.tb span{display:block;color:var(--grey)}
+.tb.L{grid-column:1}.tb.R{grid-column:3}
+.tb.L::after,.tb.R::before{content:"";position:absolute;top:50%;width:24px;border-top:1.5px solid var(--blue)}
+.tb.L::after{left:100%}.tb.R::before{right:100%}
+.tb.fact{grid-column:2;align-self:stretch;background:var(--blue);border-color:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:12px}
+.tb.fact span{color:rgba(255,255,255,.85)}.tb.fact small{font-size:11.5px;opacity:.75}.tb.fact b{font-size:14px}
+@media(max-width:1100px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.star{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tb.fact{grid-column:1/-1!important;grid-row:auto!important}
+ .tb.L,.tb.R{grid-column:auto!important;grid-row:auto!important}.tb.L::after,.tb.R::before{display:none}.proj{padding:18px}.kv b{font-size:19px}}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:12px;align-self:start;width:max-content;max-width:100%}
+.tabs button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--grey);font:550 14px Geist,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mk>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mk b{display:block;font-size:clamp(17px,1.6vw,21px);letter-spacing:-.03em;font-weight:680;white-space:nowrap}.mk b.c{color:var(--coral)}
+.mk span{display:block;font-size:12px;color:var(--grey);line-height:1.3;margin-top:2px}
+.fig.mini{min-height:120px}
+.ins{margin:0;font-size:14px;background:var(--card);border-radius:10px;padding:10px 12px;border-left:3px solid var(--coral)}
+.bt.mk2{position:relative;overflow:visible}.bt.mk2 u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.two2>div{display:grid;gap:8px;align-content:start}
+@media(max-width:760px){.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.two2{grid-template-columns:minmax(0,1fr)}}
+/* ofertas */
+.ofIntro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 32px;align-items:center;padding:24px}
+.ofIntro h3{font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.03em;font-weight:650;margin-bottom:10px}
+.ofIntro p{margin:0}
+.ofSteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ofSteps li{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.ofSteps em{grid-row:1/3;font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.ofSteps li.hot em{background:var(--coral)}.ofSteps b{font-weight:620}.ofSteps span{font-size:13.5px;color:var(--grey)}
+.ofW{gap:18px}
+.ofTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ofTabs button{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;display:grid;gap:2px;min-height:44px;position:relative}
+.ofTabs button b{font-size:15px;font-weight:620}.ofTabs button span{font-size:13.5px;color:var(--grey)}.ofTabs button small{font-size:12px;color:var(--grey)}
+.ofTabs button[aria-selected=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+.ofTabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#ofBody{display:grid;gap:14px}
+.ofG{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 24px}
+.ofCol{display:flex;flex-direction:column;gap:10px}
+.dec{display:grid;gap:6px}
+.dec>div{display:grid;grid-template-columns:minmax(0,10rem) 20px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.dec b{font-weight:620}.dec i{font-style:normal;color:var(--blue);font-weight:700}
+.pbm{background:var(--side);color:#eceef3;border-radius:14px;padding:16px}.pbm p{margin:6px 0 0;font-size:16px;line-height:1.45}.pbm .vt{color:#ff8a7a}
+.kp{display:flex;flex-wrap:wrap;gap:6px}.kp span{font-size:13.5px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--blue) 25%,transparent)}
+.xp{background:color-mix(in srgb,#22c07a 12%,transparent);border-radius:12px;padding:12px 14px}.xp .vt{color:light-dark(#0f7a49,#4fd897)}.xp p{margin:4px 0 0;font-size:14.5px}
+.okk{border-left:3px solid var(--coral);padding:4px 0 4px 12px}.okk p{margin:4px 0 0;font-size:15px;font-weight:550}
+.btn.rel{align-self:flex-start;margin-top:auto;height:auto;padding:10px 16px;text-align:left}
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.plan li{padding:14px 16px;display:grid;gap:4px;align-content:start;border-left:1px solid var(--line);position:relative}
+.plan li:first-child{border-left:0}
+.plan li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--blue)}.plan li.hot::before{background:var(--coral)}
+.plan small{font-size:12.5px;color:var(--grey)}.plan b{font-size:17px;font-weight:640;letter-spacing:-.02em}.plan span{font-size:14.5px}
+@media(max-width:1100px){.ofTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ofG{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.ofIntro{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.plan li{border-left:0;border-top:1px solid var(--line)}.plan li:first-child{border-top:0}
+ .dec>div{grid-template-columns:minmax(0,1fr)}.dec i{display:none}}
+@media(max-width:480px){.ofTabs{grid-template-columns:minmax(0,1fr)}}
+/* stack */
+.pipe{display:flex;flex-direction:column;gap:0}
+.pipe>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:8px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.pipe>div:first-child{border-top:0;padding-top:4px}
+.pipe h3{font-size:16px;font-weight:620;display:flex;align-items:center;gap:9px}
+.pipe h3 i{width:10px;height:10px;border-radius:3px;background:var(--blue)}
+.pipe ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.pipe li{font-size:14px;padding:5px 11px;border-radius:999px;background:var(--soft)}.pipe li small{color:var(--grey);font-size:12.5px}
+/* contact */
+.contact{background:var(--blue);color:#fff;border-color:transparent;justify-content:space-between}
+.contact h2{font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.035em;font-weight:650}
+.mail{font-size:18px;font-weight:600;overflow-wrap:anywhere;margin:0}
+.contact .cta{display:flex;flex-wrap:wrap;gap:8px}
+.contact .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.contact .btn.solid{background:#fff;color:#0b0c0f;border-color:#fff}
+footer{padding:22px 0 0;font-size:13px;color:var(--grey)}
+.mob{display:none}
+@media(max-width:1100px){.s3{grid-column:span 6}.s8,.s4{grid-column:span 12}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .steps li:nth-child(4){border-left:0}.steps li:nth-child(n+4){border-top:1px solid var(--line)}.s6{grid-column:span 12}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}aside{display:none}
+ .mob{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--side);color:#fff;padding:10px 14px}
+ .mob .scroll{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}.mob .scroll a{flex:none;text-decoration:none;font-size:14px;color:#c2c4cf;padding:10px}
+ .top{position:static}.intro{grid-template-columns:minmax(0,1fr)}.facts dl>div{grid-template-columns:7rem minmax(0,1fr)}html{scroll-padding-top:64px}}
+@media(max-width:600px){.s3{grid-column:span 12}.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-left:0!important;border-top:1px solid var(--line)}.steps li:first-child{border-top:0}
+ .pipe>div,.story{grid-template-columns:minmax(0,1fr)}.top{display:none}.chartBar .note{display:none}.mob .logo span{display:none}.intro{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="mob"><a class="logo" href="#resumen"><i>AF</i><span>Andressa</span></a><nav class="scroll" aria-label="Secciones"><a href="#resumen">Resumen</a><a href="#metodo">Método</a><a href="#ofertas">Tu oferta</a><a href="#proyectos">Proyectos</a><a href="#stack">Stack</a><a href="#contacto">Contacto</a></nav></div>
+<div class="shell">
+<aside>
+ <a class="logo" href="#resumen"><i>AF</i>Andressa Fontes</a>
+ <nav class="navs" aria-label="Principal">
+  <small>Portfolio</small>
+  <a href="#resumen" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Resumen</a>
+  <a href="#metodo"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Método</a>
+  <a href="#ofertas"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Tu oferta</a>
+  <a href="#proyectos"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Proyectos</a>
+  <a href="#stack"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Stack</a>
+  <a href="#contacto"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contacto</a>
+ </nav>
+ <div class="me"><span class="av">AF</span><div><b>Andressa Fontes</b><span>Data Analyst · Madrid</span></div></div>
+</aside>
+
+<main>
+ <div class="top">
+  <span class="crumb">Portfolio / <b>Resumen</b></span>
+  <div class="r">
+   <span class="upd"><i></i>Actualizado nov. 2026</span>
+   <a class="btn" href="https://github.com/Andressxx/portfolio-data-analyst" target="_blank" rel="noopener">GitHub ↗</a>
+   <a class="btn" href="https://www.linkedin.com/in/andressa-fontes-rocha" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a class="btn solid" href="#contacto">Contactar</a>
+  </div>
+ </div>
+
+ <div class="dash">
+  <section class="w s12 intro" id="resumen">
+   <div>
+    <h1>Andressa Fontes<span>.</span></h1>
+    <p class="lead">Convierto datos dispersos en decisiones que una empresa puede defender.</p>
+    <p class="quote">Arreglar los datos no arregla el negocio.</p>
+   </div>
+   <div class="facts">
+    <dl>
+     <div><dt>Experiencia</dt><dd>+3 años como Data Analyst</dd></div>
+     <div><dt>Stack</dt><dd>SQL · Power BI (DAX) · Python · BigQuery</dd></div>
+    </dl>
+   </div>
+  </section>
+
+  <div class="w s3 kpi"><div class="lab">Tiempo por informe<span class="delta up">−96 %</span></div><b>4 h → 10′</b><div class="meter"><i style="width:4%" class="hot"></i></div><span class="sub">Reporting automatizado con SQL, Python y BigQuery.</span></div>
+  <div class="w s3 kpi"><div class="lab">Usuarios de mis dashboards<span class="delta up">8 equipos</span></div><b>100</b><div class="meter blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="sub">Power BI, Looker Studio y Tableau.</span></div>
+  <div class="w s3 kpi"><div class="lab">Incidencias<span class="delta up">≈ −20 %</span></div><b>≈ 80 %</b><div class="meter"><i style="width:80%"></i></div><span class="sub">del volumen anterior, tras monitorizar con Splunk y SQL.</span></div>
+  <div class="w s3 kpi"><div class="lab">Transacciones analizadas<span class="delta up">recall 92 %</span></div><b>2,5 M</b><div class="meter"><i style="width:92%"></i></div><span class="sub">Detección de fraude bancario con XGBoost.</span></div>
+
+  <section class="w s8 chartW" aria-labelledby="chT">
+   <div class="wh"><h2 id="chT">Segmentación de clientes</h2><span class="meta">Modelo RFM · datos simulados</span></div>
+   <div class="fig" id="hero" role="img" aria-label="240 puntos dispersos que se ordenan en cinco segmentos de clientes: alto valor, recurrentes, riesgo de abandono, captación reciente e inactivos"><svg id="heroSvg"></svg></div>
+   <div class="chartBar"><button class="glass" id="toggle" aria-pressed="false">Ordenar los datos</button><span class="note">Los mismos puntos, antes y después de hacer la pregunta correcta.</span></div>
+  </section>
+  <section class="w s4" aria-labelledby="sgT">
+   <div class="wh"><h2 id="sgT">Segmentos</h2><span class="meta">240 clientes ficticios</span></div>
+   <div class="segs" id="segs"></div>
+   <div class="insight" id="insight"></div>
+  </section>
+
+  <div class="sec" id="metodo"><h2>Método</h2><p>Lo que separa un informe que se archiva de uno que cambia un presupuesto.</p></div>
+  <section class="w s12">
+   <div class="wh"><h2>Del dato a la decisión</h2><span class="meta">Lo que gana la empresa en cada paso</span></div>
+   <ol class="steps">
+    <li><span class="k"><em>1</em>Pregunta</span><span class="fun" style="width:100%"></span><span>Defino qué decisión hay que tomar y cómo sabremos si funcionó.</span><span class="g"><b>Gana</b>menos informes que nadie usa.</span></li>
+    <li><span class="k"><em>2</em>Dato fiable</span><span class="fun" style="width:88%"></span><span>Unifico fuentes y detecto duplicados y códigos que cambian cuando no deben.</span><span class="g"><b>Gana</b>cifras que aguantan una reunión de dirección.</span></li>
+    <li><span class="k"><em>3</em>Modelo</span><span class="fun" style="width:74%"></span><span>La técnica más simple que resuelve el problema, medida con recall, ROC-AUC y falsos positivos.</span><span class="g"><b>Gana</b>predicciones que se pueden explicar.</span></li>
+    <li><span class="k"><em>4</em>Decisión</span><span class="fun" style="width:60%"></span><span>Una acción concreta: a quién llamar, qué revisar, qué dejar de hacer.</span><span class="g"><b>Gana</b>análisis que mueven recursos.</span></li>
+    <li><span class="k"><em>5</em>Medida</span><span class="fun" style="width:48%"></span><span>Grupos de control y entregas semanales para comprobar el efecto real.</span><span class="g"><b>Gana</b>saber si funcionó, sin suponerlo.</span></li>
+   </ol>
+  </section>
+
+  <div class="sec" id="ofertas"><h2>Tu oferta, mi plan</h2></div>
+  <section class="w s12 ofIntro">
+   <div>
+    <h3>Cada empresa es única y tiene un problema real que resolver con datos</h3>
+    <p class="muted">No conozco tu empresa ni tus datos, pero tu oferta ya dice mucho. Cada requisito es una pista de lo que está pasando dentro. Así leo ofertas reales del mercado (InfoJobs, LinkedIn y recruiters), anonimizadas, y así las resolvería.</p>
+   </div>
+   <ol class="ofSteps"><li><em>1</em><b>Leo la oferta</b><span>Cada requisito como una pista</span></li><li><em>2</em><b>Formulo el problema</b><span>Una hipótesis de negocio</span></li><li class="hot"><em>3</em><b>Diseño la solución</b><span>Plan, KPIs y cómo medir el éxito</span></li></ol>
+  </section>
+  <section class="w s12 ofW">
+   <div class="ofTabs" id="ofTabs" role="tablist" aria-label="Ofertas"></div>
+   <div id="ofBody"></div>
+   <p class="small muted" style="margin:0">El problema es una hipótesis construida a partir de lo que pide cada oferta.</p>
+  </section>
+  <div class="sec" id="proyectos"><h2>Proyectos</h2></div>
+  <div class="s12 chips" id="chips" role="group" aria-label="Filtrar proyectos"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="sec" id="stack"><h2>Stack</h2><p>Cada herramienta en su sitio, entre el dato en bruto y la decisión.</p></div>
+  <section class="w s8"><div class="wh"><h2>Flujo de datos</h2><span class="meta">Extraer → modelar → visualizar → automatizar</span></div><div class="pipe" id="pipe"></div></section>
+  <section class="w s4 contact" id="contacto">
+   <h2>¿Tienes datos y una decisión pendiente? Hablemos.</h2>
+   <p class="mail" id="mail">andressafontesrocha@gmail.com</p>
+   <div class="cta"><button class="btn solid" id="copy">Copiar email</button><a class="btn" href="mailto:andressafontesrocha@gmail.com">Escribir</a><a class="btn" href="https://www.linkedin.com/in/andressa-fontes-rocha" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/Andressxx/portfolio-data-analyst" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </section>
+ </div>
+ <footer>© 2026 Andressa Fontes · Madrid · Los indicadores proceden de trabajos reales; los proyectos usan datos públicos de Kaggle; el widget de segmentos usa datos simulados.</footer>
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- widget principal: ruido -> señal ---------- */
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gau=()=>Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*Math.PI*rnd());
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const C=[
+ {n:'Alto valor',x:.84,y:.22,k:48,a:'Retener y proteger margen: fidelización y gestión personalizada.'},
+ {n:'Recurrentes',x:.62,y:.48,k:62,a:'Aumentar el ticket medio con venta cruzada.'},
+ {n:'Riesgo de abandono',x:.3,y:.28,k:44,hot:1,a:'Prioridad 1: campaña de retención. Clientes de valor con frecuencia de compra en descenso.'},
+ {n:'Captación reciente',x:.46,y:.76,k:46,a:'Activación: acompañar al cliente hasta la segunda compra.'},
+ {n:'Inactivos',x:.13,y:.7,k:40,a:'Reactivación de bajo coste o depuración de la base activa.'}];
+const P=[];C.forEach((c,i)=>{for(let j=0;j<c.k;j++)P.push({c:i,nx:rnd(),ny:rnd(),sx:cl(c.x+gau()*.05,.02,.98),sy:cl(c.y+gau()*.055,.06,.92),d:rnd()})});
+const svg=$('#heroSvg'),box=$('#hero');let T=0,goal=0,sel=2;
+const ease=e=>e<.5?4*e*e*e:1-(-2*e+2)**3/2;
+function draw(){
+ const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ const sm=W<520,L=sm?14:52,R=sm?14:24,Tp=34,B=sm?20:40,pw=W-L-R,ph=H-Tp-B,rad=sm?2.8:3.8;
+ const ax=cl((T-.5)/.5,0,1),sc=C[sel];
+ let h='<defs><radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+ h+=`<circle cx="${L+pw*sc.x}" cy="${Tp+ph*sc.y}" r="${Math.min(pw,ph)*.26}" fill="url(#gl)" opacity="${ax}"/>`;
+ if(!sm)h+=`<g opacity="${ax*.75}" font-size="12.5" fill="#fff"><line x1="${L}" y1="${H-B+8}" x2="${W-R}" y2="${H-B+8}" stroke="rgba(255,255,255,.35)"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${H-B+8}" stroke="rgba(255,255,255,.35)"/><text x="${W-R}" y="${H-B+26}" text-anchor="end">Frecuencia de compra →</text><text transform="translate(${L-14} ${H-B+8}) rotate(-90)">Valor del cliente →</text></g>`;
+ for(const p of P){
+  const e=ease(cl(T*1.35-p.d*.35,0,1));
+  const x=L+pw*(p.nx+(p.sx-p.nx)*e),y=Tp+ph*(p.ny+(p.sy-p.ny)*e);
+  const on=e>.55,hot=on&&C[p.c].hot,dim=on&&p.c!==sel;
+  h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hot?rad+.6:rad}" fill="${hot?'#ff5b47':'#fff'}" opacity="${on?(dim?.35:1):.45}"/>`;
+ }
+ const lo=cl((T-.65)/.35,0,1);
+ h+=`<g opacity="${lo}" font-family="Geist,sans-serif" font-weight="600" font-size="${sm?12.5:14}">`;
+ C.forEach((c,i)=>{const t=esc(c.n)+(sm?'':' · '+c.k),w=t.length*(sm?7:7.8)+22,x=cl(L+pw*c.x,L+w/2,W-R-w/2),y=Math.max(18,Tp+ph*c.y-ph*.14-6);
+  h+=`<rect x="${x-w/2}" y="${y-16}" width="${w}" height="25" rx="12.5" fill="${c.hot?'#ff5b47':i===sel?'#fff':'rgba(255,255,255,.16)'}" stroke="rgba(255,255,255,${c.hot||i===sel?0:.3})"/><text x="${x}" y="${y+1}" text-anchor="middle" fill="${!c.hot&&i===sel?'#1b2bd1':'#fff'}">${t}</text>`});
+ h+='</g>';
+ svg.innerHTML=h;
+}
+const ro=new ResizeObserver(draw);ro.observe(box);
+let raf=0;
+function go(to){
+ goal=to;const b=$('#toggle');b.setAttribute('aria-pressed',to?'true':'false');b.textContent=to?'Ver el ruido':'Ordenar los datos';
+ cancelAnimationFrame(raf);
+ if(reduce){T=to;draw();return}
+ const s=T,t0=performance.now(),dur=1700;
+ const step=n=>{const k=cl((n-t0)/dur,0,1);T=s+(to-s)*k;draw();if(k<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+}
+$('#toggle').addEventListener('click',()=>go(goal?0:1));
+const tot=C.reduce((a,c)=>a+c.k,0);
+function renderS(){
+ $('#segs').innerHTML=C.map((c,i)=>`<button class="seg${c.hot?' hot':''}" data-i="${i}" aria-pressed="${i===sel}"><i></i><span>${esc(c.n)}</span><b>${c.k} · ${Math.round(c.k/tot*100)} %</b><span class="bt"><u style="width:${c.k/62*100}%"></u></span></button>`).join('');
+ $('#insight').innerHTML=`<b>Acción sugerida · ${esc(C[sel].n)}</b>${esc(C[sel].a)}`;
+}
+$('#segs').addEventListener('click',e=>{const b=e.target.closest('.seg');if(!b)return;sel=+b.dataset.i;renderS();if(!goal)go(1);else draw();$(`.seg[data-i="${sel}"]`).focus()});
+renderS();draw();setTimeout(()=>go(1),reduce?0:600);
+
+/* ---------- proyectos (Kaggle · STAR · modelo estrella) ---------- */
+const bar=(l,p,v,hot)=>`<div class="bar"><span>${l}</span><span class="bt"><i class="${hot?'hot':''}" style="width:${p}%"></i></span><b>${v}</b></div>`;
+const dots=(n,cols,hot)=>`<div class="dg" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${Array.from({length:n},(_,i)=>`<i class="${hot.includes(i)?'hot':''}"></i>`).join('')}</div>`;
+const DH=[[0, 3963, 0.0505], [1, 2217, 0.0902], [2, 1576, 1.3325], [3, 1821, 0.7139], [4, 1082, 0.5545], [5, 1681, 0.6544], [6, 1831, 0.1638], [7, 3368, 0.6829], [8, 5179, 0.0965], [9, 7878, 0.1904], [10, 8288, 0.0241], [11, 8517, 0.5049], [12, 7732, 0.1164], [13, 7585, 0.1187], [14, 8029, 0.1619], [15, 7836, 0.1787], [16, 7786, 0.1798], [17, 7882, 0.1522], [18, 8607, 0.1743], [19, 7994, 0.0876], [20, 8980, 0.0891], [21, 9895, 0.1415], [22, 8977, 0.0334], [23, 6082, 0.2795], [24, 3732, 0.1072], [25, 2003, 0.3994], [26, 1752, 2.0548], [27, 1671, 0.2394], [28, 1127, 1.5084], [29, 1309, 0.0], [30, 2270, 0.2643], [31, 3875, 0.0], [32, 5097, 0.0785], [33, 7960, 0.0126], [34, 8310, 0.0722], [35, 8339, 0.1199], [36, 7688, 0.1041], [37, 7780, 0.1028], [38, 8541, 0.1171], [39, 8625, 0.1391], [40, 8667, 0.0923], [41, 8284, 0.2052], [42, 8432, 0.2135], [43, 7655, 0.1568], [44, 7776, 0.1286], [45, 7808, 0.0256], [46, 6464, 0.0928], [47, 4856, 0.0824]];
+const DY=[[1982, 3593], [1983, 3556], [1984, 3457], [1985, 3096], [1986, 2880], [1987, 2828], [1988, 2730], [1989, 2544], [1990, 2518], [1991, 2462], [1992, 2355], [1993, 2313], [1994, 2257], [1995, 2309], [1996, 2187], [1997, 2148], [1998, 2226], [1999, 2209], [2000, 2220], [2001, 2063], [2002, 2020], [2003, 2085], [2004, 1952], [2005, 2031], [2006, 1851], [2007, 2016], [2008, 1930], [2009, 1805], [2010, 1821], [2011, 1891], [2012, 1861], [2013, 1575], [2014, 1554], [2015, 1612], [2016, 1694], [2017, 1658], [2018, 1702], [2019, 1629]];
+const DM=[["2017-01", 750], ["2017-02", 1653], ["2017-03", 2546], ["2017-04", 2303], ["2017-05", 3545], ["2017-06", 3135], ["2017-07", 3872], ["2017-08", 4193], ["2017-09", 4150], ["2017-10", 4478], ["2017-11", 7288], ["2017-12", 5513], ["2018-01", 7069], ["2018-02", 6555], ["2018-03", 7003], ["2018-04", 6798], ["2018-05", 6749], ["2018-06", 6096], ["2018-07", 6156], ["2018-08", 6351]];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const kpis=a=>`<div class="mk">${a.map(([v,l,c])=>`<div><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('')}</div>`;
+const fig=(id,hgt)=>`<div class="fig mini" data-ch="${id}" style="min-height:${hgt}px"><svg></svg></div>`;
+const avgbar=(rows,avg,max,unit)=>rows.map(([l,p,hot])=>`<div class="bar"><span>${l}</span><span class="bt mk2"><i class="${hot?'hot':''}" style="width:${p/max*100}%"></i><u style="left:${avg/max*100}%"></u></span><b>${String(p).replace('.',',')}${unit}</b></div>`).join('');
+const CH={
+ fvol:{t:'col',d:DH.map(r=>r[1]),x:DH.map(r=>r[0]),c:'var(--blue)',hot:[]},
+ frate:{t:'col',d:DH.map(r=>r[2]),x:DH.map(r=>r[0]),c:'var(--coral)',hot:[2,26,28],hs:[2,26],lab:v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' %'},
+ ten:{t:'col',d:[47.4,28.7,21.6,19.0,14.4,6.6],x:['0–12','13–24','25–36','37–48','49–60','61–72'],c:'var(--blue)',hot:[0],all:1,lab:v=>String(v).replace('.',',')+' %',avg:26.5},
+ ayr:{t:'line',yr:1,d:DY.map(r=>r[1]),x:DY.map(r=>r[0]),peak:0,pt:'3.593 eventos · 1982',end:'1.629 · 2019'},
+ omon:{t:'line',d:DM.map(r=>r[1]),x:DM.map(r=>r[0]),peak:DM.findIndex(r=>r[0]==='2017-11')}
+};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function drawCh(el){
+ const k=CH[el.dataset.ch];if(!k)return;const s=el.querySelector('svg'),W=el.clientWidth,Ht=el.clientHeight;if(!W)return;
+ const sm=W<420,pl=sm?4:6,pr=sm?4:6,pt=k.all||k.hot?.length?22:8,pb=22,w=W-pl-pr,h=Ht-pt-pb,mx=Math.max(...k.d)*1.05;let o='';
+ if(k.t==='col'){const n=k.d.length,bw=w/n,g=n>20?1.5:Math.min(14,bw*.28);
+  if(k.avg){const y=pt+h-k.avg/mx*h;o+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".6"/><text x="${W-pr}" y="${y-5}" text-anchor="end" font-size="11.5" fill="var(--grey)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">media ${String(k.avg).replace('.',',')} %</text>`}
+  k.d.forEach((v,i)=>{const x=pl+i*bw+g/2,bh=v/mx*h,y=pt+h-bh,hot=k.hot.includes(i);
+   o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-g).toFixed(1)}" height="${Math.max(.5,bh).toFixed(1)}" rx="${n>20?1:4}" fill="${hot&&k.all?'var(--coral)':k.c}" opacity="${k.all||hot||!k.hot.length?1:.45}"/>`;
+   if(k.lab&&(k.all||hot)&&!(sm&&k.hs&&!k.hs.includes(i)))o+=`<text x="${x+(bw-g)/2}" y="${y-6}" text-anchor="${n>20&&i>n-4?'end':'middle'}" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.lab(v)}</text>`;
+   const step=n>20?(sm?12:6):1;if(i%step===0)o+=`<text x="${i===0&&n>20?x:x+(bw-g)/2}" y="${Ht-6}" text-anchor="${i===0&&n>20?'start':'middle'}" font-size="11.5" fill="var(--grey)">${n>20?k.x[i]+' h':k.x[i]}</text>`});}
+ else{const n=k.d.length,X=i=>pl+i/(n-1)*w,Y=v=>pt+h-v/mx*h;
+  const pts=k.d.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  o+=`<polygon points="${pl},${pt+h} ${pts} ${W-pr},${pt+h}" fill="var(--blue)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const pi=k.peak,px=X(pi),py=Y(k.d[pi]);o+=`<circle cx="${px}" cy="${py}" r="5" fill="var(--coral)"/><text x="${px+8}" y="${py+4}" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.pt||fmt(k.d[pi])+' pedidos · nov. 2017'}</text>`;
+  if(k.end){const ex=X(n-1),ey=Y(k.d[n-1]);o+=`<circle cx="${ex}" cy="${ey}" r="5" fill="var(--blue)"/><text x="${ex}" y="${ey-12}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.end}</text>`}
+  k.x.forEach((m,i)=>{if(k.yr){if(m%(sm?10:5)===0)o+=`<text x="${X(i)}" y="${Ht-6}" text-anchor="middle" font-size="11.5" fill="var(--grey)">${m}</text>`;return}const [yy,mm]=m.split('-');if(mm==='01'||mm==='07'&&!sm)o+=`<text x="${X(i)}" y="${Ht-6}" text-anchor="${i===0?'start':'middle'}" font-size="11.5" fill="var(--grey)">${MES[+mm-1]} ${yy.slice(2)}</text>`});}
+ s.innerHTML=o;
+}
+const roC=new ResizeObserver(es=>es.forEach(e=>drawCh(e.target)));
+const CATS=[['all','Todos'],['riesgo','Riesgo y fraude'],['clientes','Clientes'],['ventas','Ventas'],['ops','Operaciones']];
+const PR=[
+ {c:'riesgo',t:'Detección de fraude con tarjeta',ds:'Credit Card Fraud Detection · ULB',u:'https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud',k:['SQL','Python','scikit-learn','Modelo estrella'],gh:'01_fraude_tarjetas',
+  S:'284.807 transacciones con tarjeta de titulares europeos en dos días de 2013. Solo 492 son fraude: el 0,172 %.',
+  T:'Detectar el fraude sin bloquear a clientes legítimos. Un modelo que diga «todo es legítimo» acierta el 99,8 % y no sirve para nada.',
+  A:'Medí la tasa de fraude por hora y por tramo de importe con SQL, diseñé el modelo estrella y entrené un gradient boosting con separación temporal (aprende del pasado, se evalúa con el futuro), con el umbral elegido en validación.',
+  R:'El modelo detecta el 69 % del fraude y el 91,5 % de sus alertas son fraude real (6 falsos positivos en 71.107 operaciones). Además, el fraude es 4,5 veces mayor en horas valle y 3,4 veces mayor en importes de 1 o menos.',
+  N:'El gradient boosting apenas mejora a una regresión logística: el siguiente salto vendrá de variables nuevas (historial del cliente, comercio, dispositivo), no de un algoritmo más complejo.',
+  dash:kpis([['284.807','transacciones'],['492','fraudes','c'],['0,17 %','tasa de fraude'],['3,4×','más fraude en importes ≤ 1']])+'<span class="vt">Transacciones por hora (48 h desde el inicio del registro)</span>'+fig('fvol',110)+'<span class="vt">Tasa de fraude por hora</span>'+fig('frate',130)+'<p class="ins"><b>Lo que dicen los datos:</b> el fraude se dispara en las horas de menos actividad: llega al 2,05 % en la hora 26, doce veces la media.</p><span class="vt">Tasa de fraude por tramo de importe</span>'+avgbar([['≤ 1',0.594,1],['1–10',0.097],['10–50',0.063],['50–100',0.15],['100–250',0.165],['250–500',0.289],['> 500',0.383]],0.172,0.65,' %'),
+  fact:['Fact_Transacción',['importe','clase (fraude / no)','score del modelo']],
+  dims:[['Dim_Hora',['hora del día','franja']],['Dim_Tramo_Importe',['rango de importe']],['Dim_Umbral',['punto de corte']],['Dim_Resultado',['acierto / falso positivo','fraude no detectado']]]},
+ {c:'clientes',t:'Predicción de bajas en una operadora',ds:'Telco Customer Churn · IBM',u:'https://www.kaggle.com/datasets/blastchar/telco-customer-churn',k:['SQL','Python','scikit-learn','Modelo estrella'],gh:'02_churn_telco',
+  S:'Una operadora con 7.043 clientes: el 26,5 % se ha dado de baja en el último mes.',
+  T:'Saber quién se va a ir y por qué, para actuar antes de la baja y no después.',
+  A:'Calculé la tasa de baja por contrato, antigüedad, servicios y pago con SQL, diseñé el modelo estrella y comparé regresión logística y random forest con validación cruzada para puntuar el riesgo de cada cliente.',
+  R:'Llamando al 20 % de clientes con más riesgo se captura el 50,6 % de las bajas (ROC‑AUC 0,85). El segmento «mes a mes + fibra + primer año» es el 13 % de los clientes y tiene un 70,2 % de baja.',
+  N:'Probar una oferta de permanencia en los primeros meses con grupo de control, para medir cuántas bajas evita de verdad.',
+  dash:kpis([['7.043','clientes'],['26,5 %','tasa de baja','c'],['30,5 %','de la facturación mensual se va'],['10 vs 38','meses de antigüedad mediana: se van vs se quedan']])+'<span class="vt">Tasa de baja por antigüedad (meses)</span>'+fig('ten',170)+'<span class="vt">Factores de mayor riesgo frente a la media</span>'+avgbar([['Cheque electrónico',45.3,1],['Mes a mes',42.7,1],['Fibra óptica',41.9],['Sin soporte técnico',41.6],['Contrato 2 años',2.8]],26.5,50,' %')+'<p class="ins"><b>Lo que dicen los datos:</b> casi la mitad de los clientes del primer año se va (47,4 %); a partir de los 5 años la baja cae al 6,6 %.</p>' ,
+  fact:['Fact_Cliente',['cargo mensual','cargo total','baja (sí / no)']],
+  dims:[['Dim_Contrato',['tipo de contrato','método de pago']],['Dim_Servicios',['internet, teléfono','soporte técnico']],['Dim_Perfil',['datos demográficos']],['Dim_Antigüedad',['tramo en meses']]]},
+ {c:'ventas',t:'Marketplace: dónde crecer de verdad',ds:'Brazilian E‑Commerce · Olist',u:'https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce',k:['SQL','Python','RFM','Modelo estrella'],gh:'03_olist_ecommerce',
+  S:'Un marketplace brasileño con 99.441 pedidos entre 2016 y 2018, repartidos en 9 tablas CSV sin modelo común.',
+  T:'Decidir dónde poner el esfuerzo: captar más clientes, conseguir que repitan o mejorar la logística.',
+  A:'Uní pedidos, artículos, clientes, productos, vendedores y reseñas, diseñé el modelo estrella y analicé evolución, categorías, retrasos y recompra con SQL; segmenté a los clientes con RFM y medí la recompra por cohortes.',
+  R:'La recompra es la gran palanca: el 97 % compra una sola vez y solo el 1,8 % repite en sus primeros 6 meses. Y la logística pesa: con retraso, la nota baja de 4,29 a 2,27 y el 62 % de las reseñas son de 1 o 2 estrellas.',
+  N:'Campaña de segunda compra para los 14.572 clientes recientes de alto valor, medida con grupo de control.',
+  dash:kpis([['96.470','pedidos entregados'],['13,2 M R$','facturación'],['137 R$','ticket medio'],['6,7 %','entregas con retraso','c']])+'<span class="vt">Pedidos entregados por mes</span>'+fig('omon',170)+'<div class="two2"><div><span class="vt">Nota media de la reseña</span>'+bar('A tiempo',4.29/5*100,'4,29')+bar('Con retraso',2.27/5*100,'2,27',1)+'</div><div><span class="vt">Clientes que repiten</span><div class="stk"><i style="width:97%"></i><i class="b" style="width:3%"></i></div><div class="kv"><span><b class="c">97 %</b>una sola compra</span><span><b>3 %</b>repite</span></div></div></div><span class="vt">Facturación por categoría (R$)</span>'+[['Salud y belleza',1233132],['Relojes y regalos',1166177],['Cama, mesa y baño',1023435],['Deporte y ocio',954853],['Informática',888725],['Muebles y decoración',711928]].map(([l,n],i)=>bar(l,n/1233132*100,(n/1e6).toFixed(2).replace('.',',')+' M',i===0)).join('')+'<p class="ins"><b>Lo que dicen los datos:</b> un pedido con retraso baja la nota de 4,29 a 2,27. São Paulo concentra el 38 % de la facturación.</p>' ,
+  fact:['Fact_Ventas',['precio','coste de envío','nº de artículos']],
+  dims:[['Dim_Cliente',['ciudad, estado']],['Dim_Producto',['categoría']],['Dim_Vendedor',['ubicación']],['Dim_Fecha',['día, mes, año']],['Dim_Reseña',['puntuación 1–5']]]},
+ {c:'ops',t:'Seguridad operacional en aviación',ds:'Aviation Accident Database · NTSB',u:'https://www.kaggle.com/datasets/khsamaha/aviation-accident-database-synopses',k:['SQL','Python','Limpieza de datos','Modelo estrella'],gh:'04_aviacion_ntsb',
+  S:'84.983 accidentes e incidentes de aviación investigados por la NTSB entre 1948 y mayo de 2020, con datos continuos desde 1982.',
+  T:'Encontrar en qué fases de vuelo, condiciones meteorológicas y tipos de operación se concentran los accidentes con víctimas.',
+  A:'Limpié y normalicé fechas, categorías y valores desconocidos; calculé el porcentaje de eventos mortales por fase de vuelo, meteorología y daño, y diseñé el modelo estrella.',
+  R:'Hay un 55 % menos de eventos al año que en 1982, pero la proporción mortal sube del 18,3 % al 23,2 %. Las maniobras (39,4 %) y el vuelo instrumental (57,9 %) concentran el riesgo.',
+  N:'Tasas por horas de vuelo con datos de exposición, para comparar de forma justa entre tipos de operación.',
+  dash:kpis([['84.983','eventos (1948–2020)'],['20,1 %','con víctimas mortales','c'],['−55 %','eventos al año, 1982→2019'],['3,6×','más letal en vuelo instrumental']])+'<span class="vt">Eventos por año</span>'+fig('ayr',170)+'<span class="vt">Porcentaje de eventos mortales por fase de vuelo</span>'+avgbar([['Maniobras',39.4,1],['Ascenso',30.0],['Crucero',27.8],['Aproximación',25.2],['Descenso',24.9],['Despegue',15.8],['Aterrizaje',1.9]],20.1,45,' %')+'<div class="two2"><div><span class="vt">Eventos mortales por meteorología</span>'+bar('Instrumental (IMC)',57.9/60*100,'57,9 %',1)+bar('Visual (VMC)',15.9/60*100,'15,9 %')+'</div><div><span class="vt">Daño en la aeronave</span>'+bar('Sustancial',61209/61209*100,'61.209')+bar('Destruida',18144/61209*100,'18.144',1)+bar('Leve',2743/61209*100,'2.743')+'</div></div><p class="ins"><b>Lo que dicen los datos:</b> el aterrizaje acumula más eventos (20.857) pero solo el 1,9 % es mortal; en maniobras, 4 de cada 10. Hay menos accidentes que en 1982, pero la proporción mortal sube del 18,3 % al 23,2 %.</p>' ,
+  fact:['Fact_Evento',['víctimas mortales','heridos graves y leves','ilesos']],
+  dims:[['Dim_Fecha',['año, mes']],['Dim_Aeronave',['fabricante, modelo','nº de motores']],['Dim_Ubicación',['país, estado']],['Dim_Condiciones',['meteorología','fase de vuelo']],['Dim_Operación',['propósito del vuelo']]]}
+];
+const tb=([n,f],cls,st)=>`<div class="tb ${cls}" style="${st}"><b>${n}</b>${f.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const star=p=>{const L=Math.ceil(p.dims.length/2),R=p.dims.length-L;
+ return `<div class="star">${tb([p.fact[0],p.fact[1]],'fact',`grid-row:1 / span ${L}`).replace('<b>','<small>Tabla de hechos</small><b>')}${p.dims.map((d,i)=>i<L?tb(d,'L',`grid-row:${i+1}`):tb(d,'R',`grid-row:${i-L+1+(L>R?.5:0)|0||1}`)).join('')}</div>`};
+const card=p=>`<article class="w proj">
+ <div class="ph"><div><div class="top2"><span>${CATS.find(c=>c[0]===p.c)[1]}</span><span>Kaggle</span></div><h3>${p.t}</h3></div><div class="lk"><a class="ds" href="${p.u}" target="_blank" rel="noopener">Datos: ${p.ds} ↗</a><a class="btn gh" href="https://github.com/Andressxx/portfolio-data-analyst/tree/main/${p.gh}" target="_blank" rel="noopener">Ver código en GitHub ↗</a></div></div>
+ <dl class="sr">${[['S','Situación',p.S],['T','Tarea',p.T],['A','Acción',p.A],['R','Resultado',p.R]].concat(p.N?[['→','Siguiente paso',p.N]]:[]).map(([l,n,x])=>`<div><em class="${l==='R'?'hot':l==='→'?'nx':''}">${l}</em><div><dt>${n}</dt><dd class="${l==='R'?'res':l==='→'?'nxt':''}">${x}</dd></div></div>`).join('')}<div class="tags">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></dl>
+ <div class="rc"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="d">Dashboard</button><button role="tab" aria-selected="false" data-t="m">Modelo estrella</button></div><div class="viz pd">${p.dash||`<span class="vt">${p.vt}</span>${p.v}`}</div><div class="viz pm" hidden>${star(p)}</div></div>
+</article>`;
+let cat='all';
+function renderP(){
+ $('#chips').innerHTML=CATS.map(([id,l])=>`<button class="chip" data-c="${id}" aria-pressed="${id===cat}">${l}<span>${id==='all'?PR.length:PR.filter(p=>p.c===id).length}</span></button>`).join('');
+ $('#grid').innerHTML=PR.filter(p=>cat==='all'||p.c===cat).map(card).join('');
+ roC.disconnect();document.querySelectorAll('.fig.mini').forEach(f=>roC.observe(f));
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;const r=b.closest('.rc');
+ r.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ r.querySelector('.pd').hidden=b.dataset.t!=='d';r.querySelector('.pm').hidden=b.dataset.t!=='m';r.querySelectorAll('.fig.mini').forEach(drawCh)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderP();$('#chips [aria-pressed=true]').focus()});
+renderP();
+
+/* ---------- ofertas ---------- */
+const OF=[ {id:'sba',r:'Senior Business Analyst',s:'Estrategia y transformación',m:'Gestión de cartera de clientes',p:['Modelización de escenarios','Rentabilidad','Estimaciones financieras','Excel y PowerPoint','Power BI / Python','Inglés fluido'],
+  dec:[['Modelización de escenarios','La dirección necesita comparar opciones antes de decidir: qué pasa si cambia un precio, un coste o un proceso.'],['Estructura de rentabilidad','No basta con saber cuánto se ingresa: hay que saber qué cliente, operativa o acción deja margen y cuál lo destruye.'],['Informes para Dirección','Pocas cifras, hitos y riesgos claros: síntesis antes que volumen.'],['Excel, PowerPoint y Power BI','El análisis vive hoy en Excel; automatizarlo libera tiempo para pensar.']],
+  pb:'Decisiones estratégicas sobre la cartera de clientes que se toman sin ver con claridad qué es rentable y qué no, y sin cuantificar su impacto antes de implantarlas.',
+  pl:[['Semanas 1–4','Entender','Mapa de operativas y procesos de la cartera; cuenta de resultados por segmento de cliente; iniciativas de mejora priorizadas por impacto.'],['Mes 2','Construir','Modelo de rentabilidad por cliente y operativa; simulador de escenarios (base, optimista y pesimista) con supuestos explícitos.'],['Mes 3','Escalar','Cada iniciativa aprobada con su caso de negocio; seguimiento mensual en Power BI y presentación a Dirección con hitos y riesgos.']],
+  k:['Margen por cliente y operativa','Coste por operación','Impacto estimado frente a real','Retorno de cada iniciativa'],
+  ok:'Cada iniciativa llega a Dirección con su impacto estimado y, después, con su resultado medido.',rel:['clientes','Predicción de bajas en una operadora']},
+ {id:'mkt',r:'Data Analyst de Marketing',s:'Sector inmobiliario',m:'Marketing & Communication',p:['SQL Server / T‑SQL','ETL','Calidad del dato','Power BI + DAX','Forecast de leads','CPL · CAC · ROAS · ROI'],
+  dec:[['CRM, portales, web y comercial','Cuatro fuentes que cuentan el mismo lead de forma distinta: sin unificarlas no hay atribución fiable.'],['Duplicados e inconsistencias','Un mismo lead entra por varios portales: el volumen se infla y el CPL parece mejor de lo que es.'],['CPL, CAC, ROAS y ROI','Quieren saber qué canal trae ventas, no solo leads.'],['Forecast de leads','La inversión se planifica con previsiones: primero hay que fiarse del dato.']],
+  pb:'Leads duplicados entre portales, CRM y web, y KPIs que cada equipo calcula a su manera. Así es difícil saber qué campaña trae ventas de verdad y dónde invertir.',
+  pl:[['Semanas 1–4','Entender','Recorrido del lead hasta la venta en cada fuente; definición única de lead, venta y cada KPI; medición del nivel actual de duplicados.'],['Mes 2','Construir','ETL con reglas de deduplicación en SQL Server; modelo estrella del embudo y dashboard en Power BI con CPL, CAC y ROAS por canal.'],['Mes 3','Escalar','Alertas de calidad y de cambio de tendencia; forecast de leads por canal para planificar la inversión del trimestre.']],
+  k:['Leads únicos por canal','Conversión de lead a venta','CPL y CAC','ROAS por campaña','% de duplicados'],
+  ok:'Una sola cifra de leads y ventas por canal, y una inversión que se mueve hacia lo que convierte.',
+  xp:'Unifiqué cuatro fuentes con formatos distintos y construí una app en Streamlit que detectaba duplicados y códigos que cambiaban cuando no debían.',rel:['ventas','Marketplace: dónde crecer de verdad']},
+ {id:'tel',r:'Analista de Datos',s:'Telecomunicaciones',m:'Red comercial y canales de venta',p:['Limpieza y calidad del dato','Patrones de mercado','Grandes volúmenes','Cuadros de mando por canal','Ciclos y anomalías'],
+  dec:[['Fiabilidad de la información comercial','Hoy no todas las cifras inspiran confianza: limpiar es el primer paso, no un extra.'],['Todos los canales de negocio','Tiendas, distribuidores, online y televenta tienen que compararse con la misma vara.'],['Comportamientos cíclicos o anomalías','Hay que separar lo estacional de lo raro para no reaccionar al ruido.'],['Errores o duplicidades','Una venta contada dos veces o en el canal equivocado distorsiona la foto de cada canal.']],
+  pb:'Una red comercial que crece rápido, con muchos canales y datos que no siempre cuadran. Cuesta ver qué punto de venta rinde y detectar a tiempo lo que se sale de lo normal.',
+  pl:[['Semanas 1–4','Entender','Mapa de canales y fuentes; reglas de calidad (duplicados, ventas sin canal, fechas imposibles) y medición del error actual.'],['Mes 2','Construir','Modelo estrella de ventas por canal, punto de venta, producto y fecha; cuadro de mando con la misma definición de venta en todos los canales.'],['Mes 3','Escalar','Detección de anomalías frente a la estacionalidad histórica, con alertas por punto de venta, y controles de calidad diarios y automáticos.']],
+  k:['Ventas por canal y punto de venta','Altas netas','% de registros con error','Anomalías detectadas por semana','Tendencia frente a estacionalidad'],
+  ok:'Un cuadro de mando en el que todos los canales confían y avisos de anomalías antes del cierre de mes.',rel:['clientes','Predicción de bajas en una operadora']},
+ {id:'eng',r:'Senior BI & Data Engineer',s:'Analítica de extremo a extremo',m:'Power BI · Snowflake · Python',p:['Power BI + DAX','Modelos semánticos','Snowflake','SQL avanzado','Python','Streamlit + Plotly'],
+  dec:[['De extremo a extremo','Una misma persona desde la consulta hasta la app: menos traspasos y menos errores.'],['Snowflake y SQL avanzado','El dato está en la nube: el coste y la velocidad dependen de cómo se escriben las consultas.'],['Power BI y Streamlit','Dos públicos: informes estándar para negocio y apps a medida para lo que un informe no cubre.'],['Calidad y rendimiento','Soluciones mantenibles: código versionado, validaciones y documentación.']],
+  pb:'Necesidades analíticas que no caben en un informe estándar y soluciones hechas a mano que no escalan. Falta un flujo único y mantenible del dato a la decisión.',
+  pl:[['Semanas 1–4','Entender','Revisión del modelo en Snowflake y de los informes actuales; consultas más lentas o costosas; prioridades de negocio.'],['Mes 2','Construir','Capa de transformación en SQL y un modelo semántico único para Power BI; primera app en Streamlit con Plotly conectada a Snowflake.'],['Mes 3','Escalar','Validaciones de calidad del dato, versionado en Git, documentación y optimización de rendimiento y coste.']],
+  k:['Tiempo de refresco de los informes','Coste de cómputo en Snowflake','Uso de informes y apps','Incidencias de calidad del dato'],
+  ok:'Informes que cargan rápido, un modelo semántico que todos reutilizan y apps que negocio usa de verdad.',
+  xp:'He construido apps en Streamlit para negocio, como una que detectaba duplicados y códigos inconsistentes en cuatro fuentes de datos.',rel:['ventas','Marketplace: dónde crecer de verdad']}
+];
+let ofSel=0;
+function renderOf(){
+ $('#ofTabs').innerHTML=OF.map((o,i)=>`<button role="tab" aria-selected="${i===ofSel}" data-i="${i}"><b>${o.r}</b><span>${o.s}</span><small>${o.m}</small></button>`).join('');
+ const o=OF[ofSel];
+ $('#ofBody').innerHTML=`<div class="ofG">
+  <div class="ofCol"><span class="vt">Lo que pide la oferta</span><div class="tags">${o.p.map(x=>`<span>${x}</span>`).join('')}</div>
+   <span class="vt" style="margin-top:6px">Lo que me dice cada requisito</span>
+   <div class="dec">${o.dec.map(([a,b])=>`<div><b>${a}</b><i aria-hidden="true">→</i><span>${b}</span></div>`).join('')}</div></div>
+  <div class="ofCol"><div class="pbm"><span class="vt">El problema que leo detrás</span><p>${o.pb}</p></div>
+   <span class="vt">KPIs que propondría</span><div class="kp">${o.k.map(x=>`<span>${x}</span>`).join('')}</div>
+   <div class="okk"><span class="vt">Cómo sabremos que funciona</span><p>${o.ok}</p></div>
+   ${o.xp?`<div class="xp"><span class="vt">Ya lo he hecho</span><p>${o.xp}</p></div>`:''}
+   ${o.rel[1]?`<button class="btn rel" data-c="${o.rel[0]}">Ver un proyecto parecido: ${o.rel[1]} →</button>`:''}</div>
+ </div>
+ <span class="vt">Cómo lo resolvería en 90 días</span>
+ <ol class="plan">${o.pl.map(([t,n,d],i)=>`<li class="${i===2?'hot':''}"><small>${t}</small><b>${n}</b><span>${d}</span></li>`).join('')}</ol>`;
+}
+$('#ofTabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;ofSel=+b.dataset.i;renderOf();$(`#ofTabs [data-i="${ofSel}"]`).focus()});
+$('#ofBody').addEventListener('click',e=>{const b=e.target.closest('.rel');if(!b)return;cat=b.dataset.c;renderP();document.getElementById('proyectos').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+renderOf();
+
+/* ---------- stack ---------- */
+const ST=[
+ ['Extraer y preparar',[['SQL','MySQL, SQL Server'],['BigQuery',''],['ETL',''],['Splunk',''],['Excel','']]],
+ ['Analizar y modelar',[['Python','Pandas, NumPy, Seaborn'],['scikit-learn',''],['XGBoost',''],['R','']]],
+ ['Visualizar',[['Power BI','DAX'],['Tableau',''],['Looker Studio','']]],
+ ['Construir y automatizar',[['Streamlit',''],['Power Apps',''],['Apps Script',''],['Git / GitHub','']]]
+];
+$('#pipe').innerHTML=ST.map(([h,it])=>`<div><h3><i></i>${h}</h3><ul>${it.map(([a,b])=>`<li>${a}${b?` <small>${b}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- menú activo ---------- */
+const links=[...document.querySelectorAll('.navs a')],ids=links.map(a=>a.getAttribute('href').slice(1));
+const crumb=$('.crumb b');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));const a=links.find(a=>a.getAttribute('href')==='#'+id);if(a)crumb.textContent=a.textContent.trim()}})},{rootMargin:'-20% 0px -70% 0px'});
+ids.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+
+/* ---------- copiar email ---------- */
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#mail').textContent.trim());b.textContent='Copiado ✓'}catch(_){b.textContent='Selecciona y copia el email'}setTimeout(()=>b.textContent='Copiar email',2200)});
+}
+</script>
+</body>
+</html>
