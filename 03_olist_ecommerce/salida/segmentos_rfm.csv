@@ -1,0 +1,6 @@
+segmento,clientes,valor_medio,recencia_media_dias,facturacion,pct_clientes,pct_facturacion
+Antiguos de alto valor,20632,267.7,337.4,5522737.6,22.1,41.8
+Recientes de alto valor,14572,267.1,92.8,3892089.7,15.6,29.4
+Antiguos de bajo valor,33578,55.6,338.3,1868377.8,36.0,14.1
+Recientes de bajo valor,21767,55.5,90.6,1208635.1,23.3,9.1
+Repetidores,2801,260.1,220.8,728408.8,3.0,5.5
