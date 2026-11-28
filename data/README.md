@@ -7,7 +7,7 @@ Los datasets no se incluyen en el repositorio: se descargan gratis desde Kaggle 
 | 01 · Fraude | [Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) | `creditcard.csv` |
 | 02 · Churn | [Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) | `WA_Fn-UseC_-Telco-Customer-Churn.csv` |
 | 03 · Olist | [Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) | los CSV del zip, dentro de `olist/` |
-| 04 · Aviación | [Aviation Accident Database & Synopses](https://www.kaggle.com/datasets/khsamaha/aviation-accident-database-synopses) | `AviationData.csv` |
+| 04 · Puntualidad | [2015 Flight Delays and Cancellations](https://www.kaggle.com/datasets/usdot/flight-delays) | `flights.csv`, `airlines.csv` y `airports.csv`, dentro de `vuelos/` |
 
 Estructura esperada:
 
@@ -15,7 +15,10 @@ Estructura esperada:
 data/
 ├── creditcard.csv
 ├── WA_Fn-UseC_-Telco-Customer-Churn.csv
-├── AviationData.csv
+├── vuelos/
+│   ├── flights.csv
+│   ├── airlines.csv
+│   └── airports.csv
 └── olist/
     ├── olist_orders_dataset.csv
     ├── olist_order_items_dataset.csv

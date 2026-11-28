@@ -7,7 +7,7 @@ Cada proyecto tiene su modelo estrella exportado a CSV y una guía para montar e
 | 01 · Fraude con tarjeta | Power BI | [01_fraude_powerbi.md](01_fraude_powerbi.md) |
 | 03 · Marketplace Olist | Power BI | [03_olist_powerbi.md](03_olist_powerbi.md) |
 | 02 · Bajas en telco | Tableau Public | [02_churn_tableau.md](02_churn_tableau.md) |
-| 04 · Seguridad en aviación | Tableau Public | [04_aviacion_tableau.md](04_aviacion_tableau.md) |
+| 04 · Puntualidad de vuelos | Tableau Public | [04_puntualidad_tableau.md](04_puntualidad_tableau.md) |
 
 ## Preparación
 

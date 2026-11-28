@@ -1,0 +1,13 @@
+mes,nombre_mes,vuelos,pct_retrasados,pct_cancelados
+1,enero,469968,19.8,2.55
+2,febrero,429191,22.3,4.78
+3,marzo,504312,19.3,2.18
+4,abril,485151,16.6,0.93
+5,mayo,496993,18.2,1.15
+6,junio,503897,23.6,1.81
+7,julio,520718,21.3,0.92
+8,agosto,510536,19.1,0.99
+9,septiembre,464946,12.6,0.45
+10,octubre,486165,12.5,0.5
+11,noviembre,467972,15.0,0.98
+12,diciembre,479230,20.8,1.68

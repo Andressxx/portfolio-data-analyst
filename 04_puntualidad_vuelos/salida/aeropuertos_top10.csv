@@ -1,0 +1,11 @@
+aeropuerto_id,aeropuerto,ciudad,salidas,pct_retrasados,taxi_out_medio,pct_cancelados
+ATL,Hartsfield-Jackson Atlanta International Airport,Atlanta,346836,17.9,17.4,0.74
+ORD,Chicago O'Hare International Airport,Chicago,285884,24.4,19.5,2.99
+DFW,Dallas/Fort Worth International Airport,Dallas-Fort Worth,239551,22.0,17.2,2.61
+DEN,Denver International Airport,Denver,196055,22.9,16.0,1.08
+LAX,Los Angeles International Airport,Los Angeles,194673,21.2,16.9,1.11
+SFO,San Francisco International Airport,San Francisco,148008,20.9,17.8,1.45
+PHX,Phoenix Sky Harbor International Airport,Phoenix,146815,18.8,15.3,0.61
+IAH,George Bush Intercontinental Airport,Houston,146622,21.3,17.8,1.45
+LAS,McCarran International Airport,Las Vegas,133181,21.7,14.7,0.7
+MSP,Minneapolis-Saint Paul International Airport,Minneapolis,112117,15.1,17.5,0.72
