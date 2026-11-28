@@ -36,7 +36,7 @@ Cuatro proyectos con datos públicos de Kaggle. Cada uno sigue el mismo método:
 ## Cómo ejecutarlo
 
 ```bash
-git clone https://github.com/<usuario>/portfolio-data-analyst.git
+git clone https://github.com/Andressxx/portfolio-data-analyst.git
 cd portfolio-data-analyst
 pip install -r requirements.txt
 # descarga los datasets en data/ (ver data/README.md)
