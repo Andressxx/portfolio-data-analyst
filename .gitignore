@@ -1,0 +1,8 @@
+# Datos de Kaggle: se descargan aparte (ver data/README.md)
+data/*
+!data/README.md
+# Bases de datos generadas (se recrean al ejecutar los scripts)
+*.db
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
