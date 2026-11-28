@@ -1,0 +1,5 @@
+metodo_pago,clientes,tasa_baja_pct
+Cheque electrónico,2365,45.3
+Cheque por correo,1612,19.1
+Transferencia (automática),1544,16.7
+Tarjeta (automática),1522,15.2

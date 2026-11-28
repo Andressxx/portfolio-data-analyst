@@ -1,0 +1,3 @@
+modelo,roc_auc,recall,precision
+Regresión logística,0.845,0.803,0.514
+Random forest,0.847,0.782,0.529

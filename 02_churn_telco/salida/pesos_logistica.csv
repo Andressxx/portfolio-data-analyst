@@ -1,0 +1,13 @@
+variable,coeficiente
+num__tenure,-1.317
+cat__Contract_Two year,-0.811
+cat__InternetService_DSL,-0.537
+num__MonthlyCharges,-0.413
+cat__DeviceProtection_No internet service,-0.245
+cat__OnlineBackup_No internet service,-0.245
+cat__PaymentMethod_Electronic check,0.212
+cat__SeniorCitizen_1,0.223
+cat__PaperlessBilling_Yes,0.311
+cat__InternetService_Fiber optic,0.524
+cat__Contract_Month-to-month,0.623
+num__TotalCharges,0.633
