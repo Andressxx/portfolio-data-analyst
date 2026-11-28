@@ -6,3 +6,6 @@ data/*
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# CSV para Power BI y Tableau (se generan con bi/exportar_bi.py)
+bi/datos/

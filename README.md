@@ -18,10 +18,15 @@ Cuatro proyectos con datos públicos de Kaggle. Cada uno sigue el mismo método:
 | 03 | [Marketplace: dónde crecer de verdad](03_olist_ecommerce/) | ¿Captar, fidelizar o mejorar la logística? | El 97 % compra una sola vez y un retraso hunde la nota de 4,29 a 2,27 |
 | 04 | [Seguridad operacional en aviación](04_aviacion_ntsb/) | ¿Dónde se concentran los eventos mortales? | Volar con meteorología instrumental multiplica por 3,6 la mortalidad |
 
+## Dashboards en Power BI y Tableau
+
+Cada proyecto tiene su dashboard: fraude y Olist en **Power BI**, churn y aviación en **Tableau Public**. Las guías, el tema de colores y el exportador de datos están en [`bi/`](bi/).
+
 ## Estructura
 
 ```
 ├── docs/                    # portfolio web (GitHub Pages)
+├── bi/                      # dashboards de Power BI y Tableau: guías, tema y exportador de CSV
 ├── comun.py                 # estilo de gráficos y utilidades SQL compartidas
 ├── data/                    # datasets de Kaggle (no incluidos, ver data/README.md)
 ├── 01_fraude_tarjetas/

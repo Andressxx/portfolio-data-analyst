@@ -1,0 +1,10 @@
+{
+  "name": "Portfolio Andressa Fontes",
+  "dataColors": ["#2D44FF", "#FF5B47", "#0B0C0F", "#8C99FF", "#62646C", "#FFB3A9", "#1B2AA6", "#C9C9C4"],
+  "background": "#FFFFFF",
+  "foreground": "#0B0C0F",
+  "tableAccent": "#2D44FF",
+  "good": "#22C07A",
+  "neutral": "#62646C",
+  "bad": "#FF5B47"
+}
