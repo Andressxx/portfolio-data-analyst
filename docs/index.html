@@ -225,6 +225,47 @@ main{padding:0 clamp(14px,2.2vw,28px) 28px}
 @media(max-width:760px){.ofIntro{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.plan li{border-left:0;border-top:1px solid var(--line)}.plan li:first-child{border-top:0}
  .dec>div{grid-template-columns:minmax(0,1fr)}.dec i{display:none}}
 @media(max-width:480px){.ofTabs{grid-template-columns:minmax(0,1fr)}}
+/* informes estilo BI */
+.rep{color-scheme:light;--ink:#252423;--grey:#605e5c;--soft:#ffffff;--line:#e6e6e6;--card:#ffffff;color:#252423;border:1px solid #d6d6d6;border-radius:6px;overflow:hidden;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.rep .bar{grid-template-columns:8.5em minmax(0,1fr) auto;font-size:12.5px;color:#605e5c}
+.rep .bt,.rep .bt i{border-radius:0}.rep .bt{background:#f0f0f0;height:12px}
+.rep .bar b{font-size:13px;color:#252423;font-weight:600}
+.rep .stk{border-radius:0}.rep .kv b{font-size:20px}
+.pbi{--blue:#118DFF;--coral:#E66C37;background:#eaeaea}
+.rp-main{display:flex}
+.rp-cv{flex:1;min-width:0}
+.rp-pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px}
+.rp-f{width:26px;flex:none;background:#fff;border-left:1px solid #e1dfdd;display:flex;justify-content:center;padding-top:12px}
+.rp-f span{writing-mode:vertical-rl;font-size:12px;color:#605e5c;letter-spacing:.02em}
+.vis{background:#fff;padding:8px 10px 10px;box-shadow:0 1px 2px rgba(0,0,0,.10);display:flex;flex-direction:column;gap:6px;min-width:0}
+.vh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:#252423}
+.vh i{font-style:normal;color:#a19f9d;opacity:0;transition:opacity .15s}.vis:hover .vh i{opacity:1}
+.vis.kc{align-items:center;justify-content:center;text-align:center;padding:12px 8px;gap:2px}
+.vis.kc b{font-size:clamp(20px,2vw,27px);font-weight:600;color:#252423;letter-spacing:-.01em;white-space:nowrap}.vis.kc b.c{color:#E66C37}
+.vis.kc span{font-size:12px;color:#605e5c;line-height:1.3}
+.vis.rt{background:transparent;box-shadow:none;padding:2px 2px 0;gap:0}.vis.rt b{font-size:17px;font-weight:600}.vis.rt span{font-size:12.5px;color:#605e5c}
+.vis.tx{font-size:13px;color:#252423;display:block}
+.rp-tabs{display:flex;flex-wrap:wrap;gap:2px;background:#f3f2f1;border-top:1px solid #e1dfdd;padding:0 8px}
+.pgt{min-height:36px;padding:0 16px;border:0;background:none;font:400 12.5px "Segoe UI",Arial,sans-serif;color:#252423;cursor:pointer;border-bottom:3px solid transparent}
+.pgt[aria-selected=true]{background:#fff;font-weight:600;border-bottom-color:#118DFF}
+.pgt:focus-visible,.um-r:focus-visible{outline:2px solid #E66C37;outline-offset:1px}
+.um{display:grid;gap:4px;padding-top:6px}.um-r{width:100%;accent-color:#118DFF;min-height:32px}
+.um-v{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#605e5c}.um-v b{font-size:20px;color:#252423}
+.mx{width:100%;border-collapse:collapse;font-size:12.5px}.mx th{text-align:left;font-weight:600;border-bottom:2px solid #118DFF;padding:6px 4px}
+.mx th:last-child,.mx td:last-child{text-align:right}.mx td{padding:6px 4px;border-bottom:1px solid #edebe9}.mx tbody tr:nth-child(odd){background:#f7f7f7}
+.tab{--blue:#4E79A7;--coral:#F28E2B;background:#fff;font-family:Arial,"Helvetica Neue",sans-serif}
+.tb-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 14px;border-bottom:1px solid #e6e6e6}
+.tb-h b{font-size:16px;font-weight:700;color:#333;line-height:1.25}
+.tb-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#555}.tb-leg span{display:flex;align-items:center;gap:6px}.tb-leg i{width:11px;height:11px;display:inline-block}
+.tb-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sh{padding:10px 12px;border-right:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sh-t{font-size:12.5px;font-weight:700;color:#333}
+.sh.tbn{font-size:12.5px;color:#555;font-style:italic}
+.kt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kt div{display:grid;gap:2px}.kt span{font-size:12px;color:#666}
+.kt b{font-size:clamp(19px,2vw,26px);color:#333;font-weight:700;white-space:nowrap}.kt b.c{color:#F28E2B}
+.rep .bt.mk2 u{background:#252423}
+@media(max-width:760px){.rp-pg{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-pg>.vis[style*="span 4"],.rp-pg>.vis[style*="span 2"]{grid-column:1/-1!important}
+ .tb-g{grid-template-columns:minmax(0,1fr)}.sh{grid-column:1/-1!important;border-right:0}.kt{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-f{display:none}}
 /* stack */
 .pipe{display:flex;flex-direction:column;gap:0}
 .pipe>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:8px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
@@ -420,33 +461,102 @@ const DM=[["2017-01", 750], ["2017-02", 1653], ["2017-03", 2546], ["2017-04", 23
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const kpis=a=>`<div class="mk">${a.map(([v,l,c])=>`<div><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('')}</div>`;
 const fig=(id,hgt)=>`<div class="fig mini" data-ch="${id}" style="min-height:${hgt}px"><svg></svg></div>`;
-const avgbar=(rows,avg,max,unit)=>rows.map(([l,p,hot])=>`<div class="bar"><span>${l}</span><span class="bt mk2"><i class="${hot?'hot':''}" style="width:${p/max*100}%"></i><u style="left:${avg/max*100}%"></u></span><b>${String(p).replace('.',',')}${unit}</b></div>`).join('');
+const avgbar=(rows,avg,max,unit)=>rows.map(([l,p,hot])=>`<div class="bar"><span>${l}</span><span class="bt mk2"><i class="${hot?'hot':''}" style="width:${p/max*100}%"></i><u style="left:${avg/max*100}%"></u></span><b>${(p<1?String(p):p.toFixed(1)).replace('.',',')}${unit}</b></div>`).join('');
+const DL=[["2017-01",2.9],["2017-02",3.0],["2017-03",4.6],["2017-04",6.6],["2017-05",3.0],["2017-06",3.0],["2017-07",2.8],["2017-08",2.9],["2017-09",4.4],["2017-10",4.2],["2017-11",12.4],["2017-12",7.5],["2018-01",5.7],["2018-02",14.1],["2018-03",19.0],["2018-04",4.5],["2018-05",6.6],["2018-06",1.2],["2018-07",3.4],["2018-08",6.2]];
+const DP=[1982,18.3,18.6,18.3,18.4,18.3,18.0,18.7,19.5,20.4,20.3,21.8,19.3,20.5,20.3,19.6,19.2,19.6,18.7,20.5,20.5,21.0,21.5,21.9,21.4,22.5,19.5,20.1,20.3,20.3,21.7,21.2,22.0,23.7,23.1,20.7,20.5,21.4,23.2].slice(1);
+const CU=[[0.05,0.7527,0.7447,70,23],[0.1,0.7692,0.7447,70,21],[0.15,0.8,0.7234,68,17],[0.2,0.8193,0.7234,68,15],[0.25,0.8272,0.7128,67,14],[0.3,0.8272,0.7128,67,14],[0.35,0.8333,0.6915,65,13],[0.4,0.8333,0.6915,65,13],[0.45,0.8442,0.6915,65,12],[0.5,0.8553,0.6915,65,11],[0.55,0.8667,0.6915,65,10],[0.6,0.8904,0.6915,65,8],[0.65,0.9028,0.6915,65,7],[0.7,0.9155,0.6915,65,6],[0.75,0.9265,0.6702,63,5],[0.8,0.9242,0.6489,61,5],[0.85,0.9365,0.6277,59,4],[0.9,0.9455,0.5532,52,3],[0.95,1,0.4787,45,0]];
+let UM=13;
+const pc=(v,d=1)=>(v*100).toFixed(d).replace('.',',')+' %';
 const CH={
- fvol:{t:'col',d:DH.map(r=>r[1]),x:DH.map(r=>r[0]),c:'var(--blue)',hot:[]},
- frate:{t:'col',d:DH.map(r=>r[2]),x:DH.map(r=>r[0]),c:'var(--coral)',hot:[2,26,28],hs:[2,26],lab:v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' %'},
- ten:{t:'col',d:[47.4,28.7,21.6,19.0,14.4,6.6],x:['0–12','13–24','25–36','37–48','49–60','61–72'],c:'var(--blue)',hot:[0],all:1,lab:v=>String(v).replace('.',',')+' %',avg:26.5},
- ayr:{t:'line',yr:1,d:DY.map(r=>r[1]),x:DY.map(r=>r[0]),peak:0,pt:'3.593 eventos · 1982',end:'1.629 · 2019'},
- omon:{t:'line',d:DM.map(r=>r[1]),x:DM.map(r=>r[0]),peak:DM.findIndex(r=>r[0]==='2017-11')}
+ fvol:{t:'col',sq:1,d:DH.map(r=>r[1]),x:DH.map(r=>r[0]),c:'var(--blue)',hot:[]},
+ frate:{t:'col',sq:1,d:DH.map(r=>r[2]),x:DH.map(r=>r[0]),c:'var(--coral)',hot:[2,26,28],hs:[2,26],lab:v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' %'},
+ ten:{t:'col',sq:1,d:[47.4,28.7,21.6,19.0,14.4,6.6],x:['0–12','13–24','25–36','37–48','49–60','61–72'],c:'var(--blue)',hot:[0],all:1,lab:v=>v.toFixed(1).replace('.',',')+' %',avg:26.5},
+ omon:{t:'line',d:DM.map(r=>r[1]),x:DM.map(r=>r[0]),peak:DM.findIndex(r=>r[0]==='2017-11')},
+ olate:{t:'line',d:DL.map(r=>r[1]),x:DL.map(r=>r[0]),peak:14,pt:'19,0 % · mar. 2018',c2:1},
+ capt:{t:'cap',d:[28.9,50.6,66.6,79.5,87.9,92.9,97.2,98.9,99.6,100]},
+ ayr:{t:'dual',d:DY.map(r=>r[1]),p:DP,x:DY.map(r=>r[0])},
+ met:{t:'grp',x:['Crucero','Aproximación','Maniobras','Despegue','Aterrizaje','Ascenso','Descenso'],a:[18.7,19.4,36.7,14.2,1.7,24.1,21.1],b:[66.8,58.5,72.4,51.4,6.0,66.2,52.7]},
+ fsc:{t:'sc'}
 };
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const TX=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="11.5" fill="var(--grey)" ${o}>${s}</text>`;
 function drawCh(el){
  const k=CH[el.dataset.ch];if(!k)return;const s=el.querySelector('svg'),W=el.clientWidth,Ht=el.clientHeight;if(!W)return;
- const sm=W<420,pl=sm?4:6,pr=sm?4:6,pt=k.all||k.hot?.length?22:8,pb=22,w=W-pl-pr,h=Ht-pt-pb,mx=Math.max(...k.d)*1.05;let o='';
- if(k.t==='col'){const n=k.d.length,bw=w/n,g=n>20?1.5:Math.min(14,bw*.28);
-  if(k.avg){const y=pt+h-k.avg/mx*h;o+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".6"/><text x="${W-pr}" y="${y-5}" text-anchor="end" font-size="11.5" fill="var(--grey)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">media ${String(k.avg).replace('.',',')} %</text>`}
+ const sm=W<420,pl=sm?4:6,pr=sm?4:6,pt=k.all||k.hot?.length?22:10,pb=22,w=W-pl-pr,h=Ht-pt-pb;let o='';
+ const grid=(n=3)=>{let g='';for(let i=1;i<=n;i++){const y=pt+h-h*i/n;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/>`}return g};
+ if(k.t==='col'){const mx=Math.max(...k.d)*1.05,n=k.d.length,bw=w/n,g=n>20?1.5:Math.min(14,bw*.28);o+=grid();
+  if(k.avg){const y=pt+h-k.avg/mx*h;o+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".6"/>`+TX(W-pr,y-5,`Promedio ${String(k.avg).replace('.',',')} %`,'text-anchor="end" paint-order="stroke" stroke="var(--soft)" stroke-width="4"')}
   k.d.forEach((v,i)=>{const x=pl+i*bw+g/2,bh=v/mx*h,y=pt+h-bh,hot=k.hot.includes(i);
-   o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-g).toFixed(1)}" height="${Math.max(.5,bh).toFixed(1)}" rx="${n>20?1:4}" fill="${hot&&k.all?'var(--coral)':k.c}" opacity="${k.all||hot||!k.hot.length?1:.45}"/>`;
-   if(k.lab&&(k.all||hot)&&!(sm&&k.hs&&!k.hs.includes(i)))o+=`<text x="${x+(bw-g)/2}" y="${y-6}" text-anchor="${n>20&&i>n-4?'end':'middle'}" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.lab(v)}</text>`;
-   const step=n>20?(sm?12:6):1;if(i%step===0)o+=`<text x="${i===0&&n>20?x:x+(bw-g)/2}" y="${Ht-6}" text-anchor="${i===0&&n>20?'start':'middle'}" font-size="11.5" fill="var(--grey)">${n>20?k.x[i]+' h':k.x[i]}</text>`});}
- else{const n=k.d.length,X=i=>pl+i/(n-1)*w,Y=v=>pt+h-v/mx*h;
-  const pts=k.d.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
-  o+=`<polygon points="${pl},${pt+h} ${pts} ${W-pr},${pt+h}" fill="var(--blue)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;
-  const pi=k.peak,px=X(pi),py=Y(k.d[pi]);o+=`<circle cx="${px}" cy="${py}" r="5" fill="var(--coral)"/><text x="${px+8}" y="${py+4}" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.pt||fmt(k.d[pi])+' pedidos · nov. 2017'}</text>`;
-  if(k.end){const ex=X(n-1),ey=Y(k.d[n-1]);o+=`<circle cx="${ex}" cy="${ey}" r="5" fill="var(--blue)"/><text x="${ex}" y="${ey-12}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.end}</text>`}
-  k.x.forEach((m,i)=>{if(k.yr){if(m%(sm?10:5)===0)o+=`<text x="${X(i)}" y="${Ht-6}" text-anchor="middle" font-size="11.5" fill="var(--grey)">${m}</text>`;return}const [yy,mm]=m.split('-');if(mm==='01'||mm==='07'&&!sm)o+=`<text x="${X(i)}" y="${Ht-6}" text-anchor="${i===0?'start':'middle'}" font-size="11.5" fill="var(--grey)">${MES[+mm-1]} ${yy.slice(2)}</text>`});}
+   o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-g).toFixed(1)}" height="${Math.max(.5,bh).toFixed(1)}" fill="${hot&&k.all?'var(--coral)':k.c}" opacity="${k.all||hot||!k.hot.length?1:.45}"><title>${k.x[i]}: ${k.lab?k.lab(v):fmt(v)}</title></rect>`;
+   if(k.lab&&(k.all||hot)&&!(sm&&k.hs&&!k.hs.includes(i)))o+=`<text x="${x+(bw-g)/2}" y="${y-6}" text-anchor="${n>20&&i>n-4?'end':n>20&&i<3?'start':'middle'}" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.lab(v)}</text>`;
+   const step=n>20?(sm?12:6):1;if(i%step===0)o+=TX(i===0&&n>20?x:x+(bw-g)/2,Ht-6,n>20?k.x[i]+' h':k.x[i],`text-anchor="${i===0&&n>20?'start':'middle'}"`)});}
+ else if(k.t==='line'||k.t==='cap'){const mx=k.t==='cap'?100:Math.max(...k.d)*1.08,n=k.d.length,x0=k.t==='cap'?0:0,X=i=>pl+(k.t==='cap'?(i+1)/n:i/(n-1))*w,Y=v=>pt+h-v/mx*h;o+=grid();
+  let pts=k.d.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  if(k.t==='cap'){pts=`${pl},${pt+h} `+pts;o+=`<line x1="${pl}" y1="${pt+h}" x2="${W-pr}" y2="${pt}" stroke="var(--grey)" stroke-dasharray="4 4"/>`+TX(W-pr,pt+h*.42,'Al azar','text-anchor="end"');
+   k.d.forEach((v,i)=>{o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="var(--blue)"><title>Decil ${i+1}: ${String(v).replace('.',',')} % de las bajas</title></circle>`;o+=TX(X(i),Ht-6,i+1,`text-anchor="${i===9?'end':'middle'}"`)});
+   o+=`<circle cx="${X(1)}" cy="${Y(50.6)}" r="6" fill="var(--coral)"/><text x="${X(1)+9}" y="${Y(50.6)+14}" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">20 % → 50,6 % de las bajas</text>`}
+  o+=`<polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(k.t==='line'){const pi=k.peak,px=X(pi),py=Y(k.d[pi]);o+=`<circle cx="${px}" cy="${py}" r="5" fill="var(--coral)"/><text x="${px+8}" y="${py+4}" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${k.pt||fmt(k.d[pi])+' pedidos · nov. 2017'}</text>`;
+   k.x.forEach((m,i)=>{const [yy,mm]=m.split('-');if(mm==='01'||mm==='07'&&!sm)o+=TX(X(i),Ht-6,`${MES[+mm-1]} ${yy.slice(2)}`,`text-anchor="${i===0?'start':'middle'}"`)})}}
+ else if(k.t==='dual'){const n=k.d.length,bw=w/n,mx=3800,Y2=v=>pt+h-(v-10)/20*h;o+=grid();
+  k.d.forEach((v,i)=>{const bh=v/mx*h;o+=`<rect x="${pl+i*bw+1}" y="${pt+h-bh}" width="${bw-2}" height="${bh}" fill="var(--blue)" opacity=".85"><title>${k.x[i]}: ${fmt(v)} eventos · ${String(k.p[i]).replace('.',',')} % mortales</title></rect>`;if(k.x[i]%(sm?10:5)===0)o+=TX(pl+i*bw+bw/2,Ht-6,k.x[i],'text-anchor="middle"')});
+  o+=`<polyline points="${k.p.map((v,i)=>`${pl+i*bw+bw/2},${Y2(v)}`).join(' ')}" fill="none" stroke="var(--coral)" stroke-width="2.5"/>`;
+}
+ else if(k.t==='grp'){const n=k.x.length,bw=w/n,mx=80;o+=grid(4);
+  k.x.forEach((l,i)=>{const x=pl+i*bw,b=(bw-10)/2;[[k.a[i],'var(--blue)','Visual (VMC)'],[k.b[i],'var(--coral)','Instrumental (IMC)']].forEach(([v,c,nm],j)=>{const bh=v/mx*h;o+=`<rect x="${x+5+j*b}" y="${pt+h-bh}" width="${b-2}" height="${bh}" fill="${c}"><title>${l} · ${nm}: ${String(v).replace('.',',')} %</title></rect>`;if(!sm)o+=`<text x="${x+5+j*b+(b-2)/2}" y="${pt+h-bh-4}" text-anchor="middle" font-size="10.5" fill="var(--ink)">${Math.round(v)}</text>`});o+=TX(x+bw/2,Ht-6,sm?l.slice(0,4)+'.':l,'text-anchor="middle"')});}
+ else if(k.t==='sc'){const X=v=>pl+24+(v-.45)/.32*(w-34),Y=v=>pt+h-(v-.74)/.27*h;o+=grid(3);
+  [.5,.6,.7].forEach(v=>o+=TX(X(v),Ht-6,pc(v,0),'text-anchor="middle"'));[.8,.9,1].forEach(v=>o+=TX(pl,Y(v)+4,pc(v,0)));
+  o+=`<polyline points="${CU.map(r=>`${X(r[2])},${Y(r[1])}`).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".5"/>`;
+  CU.forEach((r,i)=>{const on=i===UM;o+=`<circle cx="${X(r[2])}" cy="${Y(r[1])}" r="${on?7:4}" fill="${on?'var(--coral)':'var(--blue)'}"><title>Umbral ${String(r[0]).replace('.',',')}: recall ${pc(r[2])}, precisión ${pc(r[1])}</title></circle>`});
+  const r=CU[UM];o+=`<text x="${X(r[2])-10}" y="${Y(r[1])+4}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="4">umbral ${String(r[0]).replace('.',',')}</text>`;
+  o+=TX(W-pr,pt+h-6,'Recall →','text-anchor="end"')+TX(W-pr,pt+8,'↑ Precisión','text-anchor="end"');}
  s.innerHTML=o;
 }
 const roC=new ResizeObserver(es=>es.forEach(e=>drawCh(e.target)));
+/* ---- piezas de informe ---- */
+const vis=(t,c,sp=1,cl='')=>`<div class="vis ${cl}" style="grid-column:span ${sp}"><div class="vh"><span>${t}</span><i aria-hidden="true">⋯</i></div>${c}</div>`;
+const card1=(v,l,c='',k='')=>`<div class="vis kc" style="grid-column:span 1"><b class="${c}" ${k?`data-f="${k}"`:''}>${v}</b><span>${l}</span></div>`;
+const ttl=(t,s,sp=4)=>`<div class="vis rt" style="grid-column:span ${sp}"><b>${t}</b><span>${s}</span></div>`;
+const tbar=rows=>rows.map(([l,p,v,hot])=>`<div class="bar"><span>${l}</span><span class="bt"><i class="${hot?'hot':''}" style="width:${p}%"></i></span><b>${v}</b></div>`).join('');
+const pbi=(pages)=>`<div class="rep pbi"><div class="rp-main"><div class="rp-cv">${pages.map((p,i)=>`<div class="rp-pg" data-pg="${i}" ${i?'hidden':''}>${p[1]}</div>`).join('')}</div><div class="rp-f" aria-hidden="true"><span>Filtros</span></div></div><div class="rp-tabs" role="tablist">${pages.map((p,i)=>`<button role="tab" class="pgt" data-pg="${i}" aria-selected="${!i}">${p[0]}</button>`).join('')}</div></div>`;
+const tab=(title,leg,body)=>`<div class="rep tab"><div class="tb-h"><b>${title}</b><div class="tb-leg">${leg}</div></div><div class="tb-g">${body}</div></div>`;
+const sh=(t,c,sp=1)=>`<div class="sh" style="grid-column:span ${sp}"><div class="sh-t">${t}</div>${c}</div>`;
+const kt=a=>`<div class="kt">${a.map(([v,l,c])=>`<div><span>${l}</span><b class="${c||''}">${v}</b></div>`).join('')}</div>`;
+const lg=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+const umPanel=()=>{const r=CU[UM];return `<div class="um"><input class="um-r" type="range" min="0" max="${CU.length-1}" step="1" value="${UM}" aria-label="Umbral del modelo"><div class="um-v"><span>0,05</span><b data-f="um">${String(r[0]).replace('.',',')}</b><span>0,95</span></div></div>`};
+const mtx=()=>{const r=CU[UM],vp=r[3],fp=r[4];return `<table class="mx"><thead><tr><th>Resultado en test</th><th>Transacciones</th></tr></thead><tbody><tr><td>Fraude detectado</td><td data-f="vp">${vp}</td></tr><tr><td>Cliente legítimo bloqueado</td><td data-f="fp2">${fp}</td></tr><tr><td>Fraude no detectado</td><td data-f="fn">${94-vp}</td></tr><tr><td>Legítima aprobada</td><td data-f="vn">${fmt(71107-fp)}</td></tr></tbody></table>`};
+const DASH={
+ riesgo:()=>pbi([
+  ['Resumen',ttl('Detección de fraude con tarjeta','284.807 transacciones en 48 horas')+card1('284.807','Transacciones')+card1('492','Fraudes','c')+card1('0,17 %','Tasa de fraude')+card1('60.128','Importe defraudado')
+   +vis('Transacciones por hora',fig('fvol',140),2)+vis('Tasa de fraude por hora (%)',fig('frate',140),2)
+   +vis('Tasa de fraude por tramo de importe (%) · la línea marca la media',avgbar([['≤ 1',0.594,1],['1–10',0.097],['10–50',0.063],['50–100',0.15],['100–250',0.165],['250–500',0.289],['> 500',0.383]],0.172,0.65,' %'),4)
+   +`<div class="vis tx" style="grid-column:span 4"><b>Lectura:</b> el fraude se dispara en las horas de menos actividad (hasta un 2,05 %) y en importes de 1 o menos (3,4 veces la media).</div>`],
+  ['Modelo',vis('Umbral del modelo',umPanel(),1)+card1(pc(CU[UM][2]),'Recall · fraude detectado','','rec')+card1(pc(CU[UM][1]),'Precisión · alertas que son fraude','','pre')+card1(String(CU[UM][4]),'Falsos positivos','c','fp')
+   +vis('Precisión frente a recall por umbral',fig('fsc',200),2)+vis('Matriz de resultados',mtx(),2)
+   +`<div class="vis tx" style="grid-column:span 4"><b>Lectura:</b> mueve el umbral para ver el equilibrio entre detectar más fraude y bloquear a más clientes legítimos. Datos de test: 71.201 transacciones posteriores al entrenamiento.</div>`]]),
+ ventas:()=>pbi([
+  ['Ventas',ttl('Marketplace Olist','Pedidos entregados · 2016–2018')+card1('96.470','Pedidos')+card1('13,22 M','Facturación (R$)')+card1('137,04','Ticket medio (R$)')+card1('93.350','Clientes')
+   +vis('Pedidos por mes',fig('omon',160),4)
+   +vis('Facturación por categoría (M R$)',tbar([['Salud y belleza',1233132],['Relojes y regalos',1166177],['Cama, mesa y baño',1023435],['Deporte y ocio',954853],['Informática',888725],['Muebles y decoración',711928]].map(([l,n],i)=>[l,n/1233132*100,(n/1e6).toFixed(2).replace('.',','),i===0])),2)
+   +vis('Cuota de facturación por estado (%)',tbar([['SP',38.3],['RJ',13.3],['MG',11.7],['RS',5.5],['PR',5.0],['SC',3.8]].map(([l,v],i)=>[l,v/38.3*100,String(v).replace('.',',')+' %',i===0])),2)],
+  ['Experiencia',card1('6,8 %','Pedidos con retraso','c')+card1('4,16','Nota media de la reseña')+card1('62,4 %','Reseñas de 1–2 estrellas con retraso','c')+card1('3,0 %','Clientes que repiten')
+   +vis('Nota media según la entrega',tbar([['A tiempo',4.29/5*100,'4,29'],['Con retraso',2.27/5*100,'2,27',1]]),2)
+   +vis('Clientes según nº de pedidos',`<div class="stk"><i style="width:97%"></i><i class="b" style="width:3%"></i></div><div class="kv"><span><b class="c">97 %</b>1 pedido</span><span><b>3 %</b>2 o más</span></div>`,2)
+   +vis('% de pedidos con retraso por mes',fig('olate',150),4)
+   +`<div class="vis tx" style="grid-column:span 4"><b>Lectura:</b> con retraso, la nota cae de 4,29 a 2,27 y 6 de cada 10 reseñas son negativas. Los picos de retraso llegan tras noviembre de 2017.</div>`]]),
+ clientes:()=>tab('La baja se concentra en el primer año y en el contrato mes a mes',lg('#F28E2B','Por encima de la media')+lg('#4E79A7','Resto'),
+   sh('Resumen',kt([['7.043','Clientes'],['26,5 %','Tasa de baja','c'],['30,5 %','Facturación mensual perdida'],['70,2 %','Baja en mes a mes + fibra + 1.er año','c']]),2)
+   +sh('Tasa de baja por antigüedad (meses)',fig('ten',170),1)
+   +sh('Tasa de baja por contrato',avgbar([['Mes a mes',42.7,1],['Un año',11.3],['Dos años',2.8]],26.5,50,' %'),1)
+   +sh('Bajas capturadas por decil de riesgo (%)',fig('capt',180),1)
+   +sh('Tasa de baja por método de pago',avgbar([['Cheque electrónico',45.3,1],['Cheque por correo',19.1],['Transferencia',16.7],['Tarjeta',15.2]],26.5,50,' %'),1)),
+ ops:()=>tab('Hay menos accidentes que en 1982, pero los que ocurren son más graves',lg('#4E79A7','Eventos · vuelo visual (VMC)')+lg('#F28E2B','% mortales · vuelo instrumental (IMC)'),
+   sh('Resumen',kt([['84.983','Eventos (1948–2020)'],['20,1 %','Eventos mortales','c'],['48.845','Víctimas mortales'],['3,6×','Más mortal en vuelo instrumental','c']]),2)
+   +sh('Eventos por año y % de eventos mortales, 1982–2019',fig('ayr',180),2)
+   +sh('% de eventos mortales por fase de vuelo',avgbar([['Maniobras',39.4,1],['Ascenso',30.0],['Crucero',27.8],['Aproximación',25.2],['Descenso',24.9],['Despegue',15.8],['Aterrizaje',1.9]],20.1,45,' %'),1)
+   +sh('% de eventos mortales por fase y meteorología',fig('met',200),1)
+   +`<div class="sh tbn" style="grid-column:span 2">Son recuentos, no tasas: sin horas de vuelo no se puede comparar el riesgo entre años.</div>`)
+};
 const CATS=[['all','Todos'],['riesgo','Riesgo y fraude'],['clientes','Clientes'],['ventas','Ventas'],['ops','Operaciones']];
 const PR=[
  {c:'riesgo',t:'Detección de fraude con tarjeta',ds:'Credit Card Fraud Detection · ULB',u:'https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud',k:['SQL','Python','scikit-learn','Modelo estrella'],gh:'01_fraude_tarjetas',
@@ -455,16 +565,14 @@ const PR=[
   A:'Medí la tasa de fraude por hora y por tramo de importe con SQL, diseñé el modelo estrella y entrené un gradient boosting con separación temporal (aprende del pasado, se evalúa con el futuro), con el umbral elegido en validación.',
   R:'El modelo detecta el 69 % del fraude y el 91,5 % de sus alertas son fraude real (6 falsos positivos en 71.107 operaciones). Además, el fraude es 4,5 veces mayor en horas valle y 3,4 veces mayor en importes de 1 o menos.',
   N:'El gradient boosting apenas mejora a una regresión logística: el siguiente salto vendrá de variables nuevas (historial del cliente, comercio, dispositivo), no de un algoritmo más complejo.',
-  dash:kpis([['284.807','transacciones'],['492','fraudes','c'],['0,17 %','tasa de fraude'],['3,4×','más fraude en importes ≤ 1']])+'<span class="vt">Transacciones por hora (48 h desde el inicio del registro)</span>'+fig('fvol',110)+'<span class="vt">Tasa de fraude por hora</span>'+fig('frate',130)+'<p class="ins"><b>Lo que dicen los datos:</b> el fraude se dispara en las horas de menos actividad: llega al 2,05 % en la hora 26, doce veces la media.</p><span class="vt">Tasa de fraude por tramo de importe</span>'+avgbar([['≤ 1',0.594,1],['1–10',0.097],['10–50',0.063],['50–100',0.15],['100–250',0.165],['250–500',0.289],['> 500',0.383]],0.172,0.65,' %'),
   fact:['Fact_Transacción',['importe','clase (fraude / no)','score del modelo']],
-  dims:[['Dim_Hora',['hora del día','franja']],['Dim_Tramo_Importe',['rango de importe']],['Dim_Umbral',['punto de corte']],['Dim_Resultado',['acierto / falso positivo','fraude no detectado']]]},
+  dims:[['Dim_Hora',['hora del registro','día 1 o 2']],['Dim_Tramo_Importe',['rango de importe']],['Dim_Conjunto',['entrenamiento, validación, test']],['Dim_Resultado',['VP, FP, FN, VN']]]},
  {c:'clientes',t:'Predicción de bajas en una operadora',ds:'Telco Customer Churn · IBM',u:'https://www.kaggle.com/datasets/blastchar/telco-customer-churn',k:['SQL','Python','scikit-learn','Modelo estrella'],gh:'02_churn_telco',
   S:'Una operadora con 7.043 clientes: el 26,5 % se ha dado de baja en el último mes.',
   T:'Saber quién se va a ir y por qué, para actuar antes de la baja y no después.',
   A:'Calculé la tasa de baja por contrato, antigüedad, servicios y pago con SQL, diseñé el modelo estrella y comparé regresión logística y random forest con validación cruzada para puntuar el riesgo de cada cliente.',
   R:'Llamando al 20 % de clientes con más riesgo se captura el 50,6 % de las bajas (ROC‑AUC 0,85). El segmento «mes a mes + fibra + primer año» es el 13 % de los clientes y tiene un 70,2 % de baja.',
   N:'Probar una oferta de permanencia en los primeros meses con grupo de control, para medir cuántas bajas evita de verdad.',
-  dash:kpis([['7.043','clientes'],['26,5 %','tasa de baja','c'],['30,5 %','de la facturación mensual se va'],['10 vs 38','meses de antigüedad mediana: se van vs se quedan']])+'<span class="vt">Tasa de baja por antigüedad (meses)</span>'+fig('ten',170)+'<span class="vt">Factores de mayor riesgo frente a la media</span>'+avgbar([['Cheque electrónico',45.3,1],['Mes a mes',42.7,1],['Fibra óptica',41.9],['Sin soporte técnico',41.6],['Contrato 2 años',2.8]],26.5,50,' %')+'<p class="ins"><b>Lo que dicen los datos:</b> casi la mitad de los clientes del primer año se va (47,4 %); a partir de los 5 años la baja cae al 6,6 %.</p>' ,
   fact:['Fact_Cliente',['cargo mensual','cargo total','baja (sí / no)']],
   dims:[['Dim_Contrato',['tipo de contrato','método de pago']],['Dim_Servicios',['internet, teléfono','soporte técnico']],['Dim_Perfil',['datos demográficos']],['Dim_Antigüedad',['tramo en meses']]]},
  {c:'ventas',t:'Marketplace: dónde crecer de verdad',ds:'Brazilian E‑Commerce · Olist',u:'https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce',k:['SQL','Python','RFM','Modelo estrella'],gh:'03_olist_ecommerce',
@@ -473,7 +581,6 @@ const PR=[
   A:'Uní pedidos, artículos, clientes, productos, vendedores y reseñas, diseñé el modelo estrella y analicé evolución, categorías, retrasos y recompra con SQL; segmenté a los clientes con RFM y medí la recompra por cohortes.',
   R:'La recompra es la gran palanca: el 97 % compra una sola vez y solo el 1,8 % repite en sus primeros 6 meses. Y la logística pesa: con retraso, la nota baja de 4,29 a 2,27 y el 62 % de las reseñas son de 1 o 2 estrellas.',
   N:'Campaña de segunda compra para los 14.572 clientes recientes de alto valor, medida con grupo de control.',
-  dash:kpis([['96.470','pedidos entregados'],['13,2 M R$','facturación'],['137 R$','ticket medio'],['6,7 %','entregas con retraso','c']])+'<span class="vt">Pedidos entregados por mes</span>'+fig('omon',170)+'<div class="two2"><div><span class="vt">Nota media de la reseña</span>'+bar('A tiempo',4.29/5*100,'4,29')+bar('Con retraso',2.27/5*100,'2,27',1)+'</div><div><span class="vt">Clientes que repiten</span><div class="stk"><i style="width:97%"></i><i class="b" style="width:3%"></i></div><div class="kv"><span><b class="c">97 %</b>una sola compra</span><span><b>3 %</b>repite</span></div></div></div><span class="vt">Facturación por categoría (R$)</span>'+[['Salud y belleza',1233132],['Relojes y regalos',1166177],['Cama, mesa y baño',1023435],['Deporte y ocio',954853],['Informática',888725],['Muebles y decoración',711928]].map(([l,n],i)=>bar(l,n/1233132*100,(n/1e6).toFixed(2).replace('.',',')+' M',i===0)).join('')+'<p class="ins"><b>Lo que dicen los datos:</b> un pedido con retraso baja la nota de 4,29 a 2,27. São Paulo concentra el 38 % de la facturación.</p>' ,
   fact:['Fact_Ventas',['precio','coste de envío','nº de artículos']],
   dims:[['Dim_Cliente',['ciudad, estado']],['Dim_Producto',['categoría']],['Dim_Vendedor',['ubicación']],['Dim_Fecha',['día, mes, año']],['Dim_Reseña',['puntuación 1–5']]]},
  {c:'ops',t:'Seguridad operacional en aviación',ds:'Aviation Accident Database · NTSB',u:'https://www.kaggle.com/datasets/khsamaha/aviation-accident-database-synopses',k:['SQL','Python','Limpieza de datos','Modelo estrella'],gh:'04_aviacion_ntsb',
@@ -482,7 +589,6 @@ const PR=[
   A:'Limpié y normalicé fechas, categorías y valores desconocidos; calculé el porcentaje de eventos mortales por fase de vuelo, meteorología y daño, y diseñé el modelo estrella.',
   R:'Hay un 55 % menos de eventos al año que en 1982, pero la proporción mortal sube del 18,3 % al 23,2 %. Las maniobras (39,4 %) y el vuelo instrumental (57,9 %) concentran el riesgo.',
   N:'Tasas por horas de vuelo con datos de exposición, para comparar de forma justa entre tipos de operación.',
-  dash:kpis([['84.983','eventos (1948–2020)'],['20,1 %','con víctimas mortales','c'],['−55 %','eventos al año, 1982→2019'],['3,6×','más letal en vuelo instrumental']])+'<span class="vt">Eventos por año</span>'+fig('ayr',170)+'<span class="vt">Porcentaje de eventos mortales por fase de vuelo</span>'+avgbar([['Maniobras',39.4,1],['Ascenso',30.0],['Crucero',27.8],['Aproximación',25.2],['Descenso',24.9],['Despegue',15.8],['Aterrizaje',1.9]],20.1,45,' %')+'<div class="two2"><div><span class="vt">Eventos mortales por meteorología</span>'+bar('Instrumental (IMC)',57.9/60*100,'57,9 %',1)+bar('Visual (VMC)',15.9/60*100,'15,9 %')+'</div><div><span class="vt">Daño en la aeronave</span>'+bar('Sustancial',61209/61209*100,'61.209')+bar('Destruida',18144/61209*100,'18.144',1)+bar('Leve',2743/61209*100,'2.743')+'</div></div><p class="ins"><b>Lo que dicen los datos:</b> el aterrizaje acumula más eventos (20.857) pero solo el 1,9 % es mortal; en maniobras, 4 de cada 10. Hay menos accidentes que en 1982, pero la proporción mortal sube del 18,3 % al 23,2 %.</p>' ,
   fact:['Fact_Evento',['víctimas mortales','heridos graves y leves','ilesos']],
   dims:[['Dim_Fecha',['año, mes']],['Dim_Aeronave',['fabricante, modelo','nº de motores']],['Dim_Ubicación',['país, estado']],['Dim_Condiciones',['meteorología','fase de vuelo']],['Dim_Operación',['propósito del vuelo']]]}
 ];
@@ -492,7 +598,7 @@ const star=p=>{const L=Math.ceil(p.dims.length/2),R=p.dims.length-L;
 const card=p=>`<article class="w proj">
  <div class="ph"><div><div class="top2"><span>${CATS.find(c=>c[0]===p.c)[1]}</span><span>Kaggle</span></div><h3>${p.t}</h3></div><div class="lk"><a class="ds" href="${p.u}" target="_blank" rel="noopener">Datos: ${p.ds} ↗</a><a class="btn gh" href="https://github.com/Andressxx/portfolio-data-analyst/tree/main/${p.gh}" target="_blank" rel="noopener">Ver código en GitHub ↗</a></div></div>
  <dl class="sr">${[['S','Situación',p.S],['T','Tarea',p.T],['A','Acción',p.A],['R','Resultado',p.R]].concat(p.N?[['→','Siguiente paso',p.N]]:[]).map(([l,n,x])=>`<div><em class="${l==='R'?'hot':l==='→'?'nx':''}">${l}</em><div><dt>${n}</dt><dd class="${l==='R'?'res':l==='→'?'nxt':''}">${x}</dd></div></div>`).join('')}<div class="tags">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></dl>
- <div class="rc"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="d">Dashboard</button><button role="tab" aria-selected="false" data-t="m">Modelo estrella</button></div><div class="viz pd">${p.dash||`<span class="vt">${p.vt}</span>${p.v}`}</div><div class="viz pm" hidden>${star(p)}</div></div>
+ <div class="rc"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="d">Dashboard</button><button role="tab" aria-selected="false" data-t="m">Modelo estrella</button></div><div class="pd">${DASH[p.c]()}</div><div class="viz pm" hidden>${star(p)}</div></div>
 </article>`;
 let cat='all';
 function renderP(){
@@ -500,7 +606,12 @@ function renderP(){
  $('#grid').innerHTML=PR.filter(p=>cat==='all'||p.c===cat).map(card).join('');
  roC.disconnect();document.querySelectorAll('.fig.mini').forEach(f=>roC.observe(f));
 }
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;const r=b.closest('.rc');
+$('#grid').addEventListener('input',e=>{const r=e.target.closest('.um-r');if(!r)return;UM=+r.value;const c=r.closest('.rep'),u=CU[UM];
+ const set=(k,v)=>c.querySelectorAll(`[data-f="${k}"]`).forEach(x=>x.textContent=v);
+ set('um',String(u[0]).replace('.',','));set('rec',pc(u[2]));set('pre',pc(u[1]));set('fp',u[4]);set('fp2',u[4]);set('vp',u[3]);set('fn',94-u[3]);set('vn',fmt(71107-u[4]));
+ c.querySelectorAll('[data-ch="fsc"]').forEach(drawCh)});
+$('#grid').addEventListener('click',e=>{const g=e.target.closest('.pgt');if(g){const rp=g.closest('.rep');rp.querySelectorAll('.pgt').forEach(x=>x.setAttribute('aria-selected',x===g?'true':'false'));rp.querySelectorAll('.rp-pg').forEach(p=>p.hidden=p.dataset.pg!==g.dataset.pg);rp.querySelectorAll('.fig.mini').forEach(drawCh);return}
+ const b=e.target.closest('.tabs [role=tab]');if(!b)return;const r=b.closest('.rc');
  r.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
  r.querySelector('.pd').hidden=b.dataset.t!=='d';r.querySelector('.pm').hidden=b.dataset.t!=='m';r.querySelectorAll('.fig.mini').forEach(drawCh)});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderP();$('#chips [aria-pressed=true]').focus()});
