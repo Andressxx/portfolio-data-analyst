@@ -1,0 +1,5 @@
+codigo,descripcion,transacciones,importe
+VP,Fraude detectado,65,6540.65
+FP,Cliente legítimo bloqueado,6,25695.7
+FN,Fraude no detectado,29,4298.48
+VN,Legítima aprobada,71101,5856759.34

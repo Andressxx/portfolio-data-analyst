@@ -1,0 +1,3 @@
+modelo,pr_auc,roc_auc,recall,precision
+Regresión logística (línea base),0.754,0.979,,
+Gradient boosting,0.763,0.975,0.691,0.915
